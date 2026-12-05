@@ -69,7 +69,7 @@ And in a page, a level to play, by touch and mouse, with nothing else to set up:
 ## Who it is for
 
 - **Game and puzzle sites** that want a maze game with the rules already right: levels everybody plays alike,
-  in order of difficulty, a line a finger can draw, zoom for the big ones, and its words in English and Japanese.
+  in order of difficulty, a line a finger can draw, zoom for the big ones, and its words in English, Japanese and French.
 - **Anyone making mazes**, who wants one generator that runs over any cell graph, seven algorithms to choose a texture from,
   shapes cut out of a grid, and a measure of how hard what came out is.
 - **Pages that just want a picture**: a maze, with its line and its solution, drawn as SVG text with no page needed.
@@ -90,7 +90,7 @@ And in a page, a level to play, by touch and mouse, with nothing else to set up:
 - **Played by drawing a line** with a finger or the mouse: it follows the corridors, cannot pass a wall, and drawing back shortens it. Zoom and pan for the big ones, a hint, undo, and keys on the keyboard, as one function call (`mountMeikyuu`) or one tag (`<meikyuu-board>`).
 - **Optional sounds**, made in the browser by the Web Audio API: no recordings, so nothing to fetch and nothing to credit.
 - **Reduced motion respected**, and nothing the player touches can be selected.
-- **English and Japanese** in the board's words, the shapes' names and the demo.
+- **English, Japanese and French** in the board's words and the shapes' names; English and Japanese in the demo.
 - **No dependencies**, no network requests, and nothing stored outside the page it is in.
 
 ### What's in it
@@ -225,7 +225,7 @@ Entry points, so a page loads only what it uses:
 | Entry | What is in it |
 | --- | --- |
 | `@johnmorrisdotca/meikyuu` | The rules and the making, no page needed: grids, algorithms, mazes, the measure, the game, arrows, mixed puzzles, recipe codes |
-| `@johnmorrisdotca/meikyuu/draw` | A maze or an arrow board as SVG text, the boards and line colours, the style, the words in English and Japanese |
+| `@johnmorrisdotca/meikyuu/draw` | A maze or an arrow board as SVG text, the boards and line colours, the style, the words in English, Japanese and French |
 | `@johnmorrisdotca/meikyuu/play` | `mountMeikyuu`, the style of a playable board, the sounds, the arithmetic of zoom and pan |
 | `@johnmorrisdotca/meikyuu/element` | The `<meikyuu-board>` class |
 | `@johnmorrisdotca/meikyuu/element/define` | Defines the tag on the page, for its effect |
@@ -649,7 +649,7 @@ Any browser with ES2020 modules, custom elements, Pointer Events, `ResizeObserve
 
 ## Languages
 
-English and Japanese, chosen by the `language` option, the host's `lang` or the page's, and followed when the page's `lang` changes. The demo has a chooser of its own and takes the browser's language on a first visit. The board's words and the names of the shapes, solids and ways to play (`MEIKYUU_STRINGS`) are in both. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), with an [issue template](https://github.com/johnmorrisdotca/meikyuu/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own.
+English, Japanese and French, chosen by the `language` option, the host's `lang` or the page's, and followed when the page's `lang` changes. The demo has a chooser of its own for English and Japanese and takes the browser's language on a first visit; its builder and embed page also offer French. The board's words and the names of the shapes, solids and ways to play (`MEIKYUU_STRINGS`) are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), with an [issue template](https://github.com/johnmorrisdotca/meikyuu/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own.
 
 ## Roadmap
 
@@ -788,7 +788,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A recipe that makes t
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 3.3.0, makes the wheel zoom and adds an embed panel and tested usage examples; 3.2.1 changes nothing a player sees.
+The latest release, 3.4.0, adds French to the board's words; 3.3.0 made the wheel zoom and added an embed panel and tested usage examples.
 
 ## Licence
 

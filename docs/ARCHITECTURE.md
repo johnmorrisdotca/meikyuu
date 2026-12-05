@@ -44,6 +44,7 @@ src/
 ├── boards.ts         the boards a drawing sits on and the colours of its line
 ├── style.ts          the drawing's style: its colours as custom properties, and its few motions
 ├── strings.ts        the words, in English and Japanese, for a screen reader and for the board's buttons
+├── strings-fr.data.ts the same words in French
 ├── play-entry.ts     the "/play" entry: a puzzle played in any element
 ├── mount.ts          mountMeikyuu: draws a puzzle into an element and plays it
 ├── mountPlay.ts      the words, the drawing and the moves of that board

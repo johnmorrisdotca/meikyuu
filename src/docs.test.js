@@ -295,25 +295,29 @@ describe("the README's promises", () => {
     expect(limits).toContain(`until a cell is ${MOST_CELL_PIXELS} pixels wide`);
   });
 
-  it("keeps docs/strings-ja.md as the board's words, English beside Japanese (pnpm docs:make rewrites it)", () => {
-    const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
-    const lines = [
-      "# Meikyuu's words, in English and Japanese",
-      "",
-      "Made from `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-      "",
-      "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
-      "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown.",
-      "",
-      "| Name | English | Japanese |",
-      "| --- | --- | --- |",
-    ];
-    for (const key of Object.keys(MEIKYUU_STRINGS.en))
-      lines.push(`| \`${key}\` | ${cell(MEIKYUU_STRINGS.en[key])} | ${cell(MEIKYUU_STRINGS.ja[key] ?? "")} |`);
-    const made = `${lines.join("\n")}\n`;
-    if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
-    expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
-  });
+  for (const [code, name] of [
+    ["ja", "Japanese"],
+    ["fr", "French"],
+  ])
+    it(`keeps docs/strings-${code}.md as the board's words, English beside ${name} (pnpm docs:make rewrites it)`, () => {
+      const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
+      const lines = [
+        `# Meikyuu's words, in English and ${name}`,
+        "",
+        "Made from `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+        "",
+        `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
+        "open a *Fix a translation* issue with the string's name. `{name}` and the other braces are filled in when shown.",
+        "",
+        `| Name | English | ${name} |`,
+        "| --- | --- | --- |",
+      ];
+      for (const key of Object.keys(MEIKYUU_STRINGS.en))
+        lines.push(`| \`${key}\` | ${cell(MEIKYUU_STRINGS.en[key])} | ${cell(MEIKYUU_STRINGS[code][key] ?? "")} |`);
+      const made = `${lines.join("\n")}\n`;
+      if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
+      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
+    });
 
   it("has the files a visitor looks for: the package's own issue templates, its security policy, and the rest of what its README links", () => {
     for (const file of [

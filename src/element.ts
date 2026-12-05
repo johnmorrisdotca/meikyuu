@@ -476,7 +476,7 @@ export class MeikyuuBoard extends ElementBase {
       hints: isOn(this.getAttribute("hints"), true),
       banner: isOn(this.getAttribute("banner"), true),
       sound: isOn(this.getAttribute("sound")),
-      language: oneOf<MeikyuuLanguage>(this.getAttribute("lang"), ["en", "ja"] as const),
+      language: oneOf<MeikyuuLanguage>(this.getAttribute("lang"), ["en", "ja", "fr"] as const),
     };
     const stones: StoneOption | undefined = isOn(this.getAttribute("stones"))
       ? {

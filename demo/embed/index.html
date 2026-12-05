@@ -11,12 +11,12 @@ const kind=MEIKYUU_KINDS.includes(query.get("kind"))?query.get("kind"):"maze";bo
 const level=Number(query.get("level"));board.setAttribute("level",String(Number.isInteger(level)&&level>=1&&level<=levelCount(kind)?level:1));
 board.setAttribute("size",["small","medium","large"].includes(query.get("size"))?query.get("size"):"medium");
 try{if(embedDay(query.get("daily"))!==null)board.setAttribute("daily",query.get("daily"));}catch{}
-for(const[name,values]of Object.entries({theme:["auto","light","dark"],lang:["en","ja"],board:MEIKYUU_BOARD_NAMES,trail:MEIKYUU_TRAIL_NAMES,orientation:["auto","portrait","landscape"],fit:["both","width","height"]}))if(values.includes(query.get(name)))board.setAttribute(name,query.get(name));
+for(const[name,values]of Object.entries({theme:["auto","light","dark"],lang:["en","ja","fr"],board:MEIKYUU_BOARD_NAMES,trail:MEIKYUU_TRAIL_NAMES,orientation:["auto","portrait","landscape"],fit:["both","width","height"]}))if(values.includes(query.get(name)))board.setAttribute(name,query.get(name));
 for(const name of["tap","hints","banner","sound","controls","zoom","pan","edge-pan","turn-button","stones"]){const value=query.get(name)?.trim().toLowerCase();if(value!==undefined&&["","on","true","1","off","false","no","0"].includes(value))board.setAttribute(name,value);}
 for(const[name,min,max]of[["width",200,2000],["gutter",0,100],["reserve",0,500],["stone-limit",0,1000],["stone-reach",1,2]]){const value=Number(query.get(name));if(query.has(name)&&Number.isFinite(value)&&value>=min&&value<=max)board.setAttribute(name,String(value));}
 if(query.get("stone-limit")==="none")board.setAttribute("stone-limit","none");
 const ratio=query.get("ratio");if(["square","maze"].includes(ratio))board.setAttribute("ratio",ratio);else if(/^(?:\d+(?:\.\d+)?|\d+\/\d+)$/.test(ratio??"")){const[a,b="1"]=ratio.split("/");const value=Number(a)/Number(b);if(Number.isFinite(value)&&value>=.5&&value<=2)board.setAttribute("ratio",ratio);}
 const recipe=query.get("recipe");if(recipe&&recipe.length<=1000&&puzzleOf({kind,recipe})!==null)board.setAttribute("recipe",recipe);
-if(query.has("label")&&query.get("label").length<=200)board.setAttribute("label",query.get("label"));if(query.get("lang")==="ja")document.documentElement.lang="ja";
+if(query.has("label")&&query.get("label").length<=200)board.setAttribute("label",query.get("label"));if(["ja","fr"].includes(query.get("lang")))document.documentElement.lang=query.get("lang");
 for(const type of["meikyuu-load","meikyuu-error","meikyuu-move","meikyuu-solve","meikyuu-key","meikyuu-unlock","meikyuu-bump","meikyuu-lose","meikyuu-stones"])board.addEventListener(type,event=>{if(parent!==window)parent.postMessage({type:event.type,detail:JSON.parse(JSON.stringify(event.detail))},"*");});document.body.append(board);
 </script></body></html>

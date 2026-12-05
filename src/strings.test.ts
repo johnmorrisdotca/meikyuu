@@ -5,17 +5,19 @@ import { MEIKYUU_MODES } from "./maze.ts";
 import { MEIKYUU_STRINGS, meikyuuLanguageOf, meikyuuSay } from "./strings.ts";
 
 describe("the words", () => {
-  it("have every line in both languages, with the same values to fill in", () => {
+  it("have every line in every language, with the same values to fill in", () => {
     const en = Object.keys(MEIKYUU_STRINGS.en).sort();
-    expect(Object.keys(MEIKYUU_STRINGS.ja).sort()).toEqual(en);
-    for (const key of en) {
-      const values = (line: string): string[] => [...line.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!).sort();
-      expect(values(MEIKYUU_STRINGS.ja[key]!), key).toEqual(values(MEIKYUU_STRINGS.en[key]!));
+    for (const language of ["ja", "fr"] as const) {
+      expect(Object.keys(MEIKYUU_STRINGS[language]).sort(), language).toEqual(en);
+      for (const key of en) {
+        const values = (line: string): string[] => [...line.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!).sort();
+        expect(values(MEIKYUU_STRINGS[language][key]!), `${language}.${key}`).toEqual(values(MEIKYUU_STRINGS.en[key]!));
+      }
     }
   });
 
   it("name every shape and every way to play", () => {
-    for (const language of ["en", "ja"] as const) {
+    for (const language of ["en", "ja", "fr"] as const) {
       for (const shape of MEIKYUU_SHAPES) expect(MEIKYUU_STRINGS[language][`shape_${shape}`], shape).toBeTruthy();
       for (const mode of MEIKYUU_MODES) {
         expect(MEIKYUU_STRINGS[language][`mode_${mode.replace(/-/g, "_")}`], mode).toBeTruthy();
@@ -37,6 +39,7 @@ describe("the words", () => {
     expect(meikyuuLanguageOf("ja")).toBe("ja");
     expect(meikyuuLanguageOf("ja-JP")).toBe("ja");
     expect(meikyuuLanguageOf("en-GB")).toBe("en");
+    expect(meikyuuLanguageOf("fr-CA")).toBe("fr");
     expect(meikyuuLanguageOf("")).toBe("en");
     expect(meikyuuLanguageOf(null)).toBe("en");
   });

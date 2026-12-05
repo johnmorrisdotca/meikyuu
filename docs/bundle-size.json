@@ -3,23 +3,23 @@
   "entries": {
     ".": {
       "minified": 32861,
-      "gzip": 12673
+      "gzip": 12674
     },
     "./draw": {
-      "minified": 27991,
-      "gzip": 8652
+      "minified": 33744,
+      "gzip": 10306
     },
     "./play": {
-      "minified": 157973,
-      "gzip": 50608
+      "minified": 164003,
+      "gzip": 52507
     },
     "./element": {
-      "minified": 168916,
-      "gzip": 53706
+      "minified": 174947,
+      "gzip": 55611
     },
     "./element/define": {
-      "minified": 168921,
-      "gzip": 53713
+      "minified": 174952,
+      "gzip": 55609
     },
     "./levels": {
       "minified": 67869,
@@ -38,12 +38,12 @@
       "gzip": 34385
     },
     "./3d": {
-      "minified": 58275,
-      "gzip": 20518
+      "minified": 64000,
+      "gzip": 22193
     },
     "./3d/play": {
-      "minified": 93871,
-      "gzip": 31399
+      "minified": 99875,
+      "gzip": 33242
     },
     "./3d/levels": {
       "minified": 76250,

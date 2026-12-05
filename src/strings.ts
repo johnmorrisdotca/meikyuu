@@ -1,3 +1,5 @@
+import { FR } from "./strings-fr.data.ts";
+
 /**
  * THE WORDS MEIKYUU SAYS, in English and Japanese: what a screen reader hears of a drawing, what the
  * buttons and the lines under a playable board say, and the names of the shapes and the ways to play.
@@ -14,7 +16,7 @@
  * console.log(value);
  * ```
  */
-export type MeikyuuLanguage = "en" | "ja";
+export type MeikyuuLanguage = "en" | "ja" | "fr";
 
 /** Native English and Japanese labels, announcements and interpolation templates.
  *
@@ -266,6 +268,7 @@ export const MEIKYUU_STRINGS: Record<MeikyuuLanguage, Record<string, string>> = 
     solidTurnMode: "回すだけ",
     solidTurnModeLabel: "線を引かずに、どこをドラッグしても立体を回す",
   },
+  fr: FR,
 };
 
 /** The language a `lang` attribute asks for: Japanese for any `ja`, English for everything else.
@@ -280,11 +283,8 @@ export const MEIKYUU_STRINGS: Record<MeikyuuLanguage, Record<string, string>> = 
  * ```
  */
 export function meikyuuLanguageOf(tag: string | null | undefined): MeikyuuLanguage {
-  return String(tag ?? "")
-    .toLowerCase()
-    .startsWith("ja")
-    ? "ja"
-    : "en";
+  const lower = String(tag ?? "").toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }
 
 /** A line in a language, with its `{name}` values filled in, and its `One` form when `n` is 1.

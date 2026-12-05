@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-06
+
+### Added
+
+- French: the board's words (`MEIKYUU_STRINGS.fr`, in `src/strings-fr.data.ts`): mazes, arrow puzzles, stones and solids, chosen by `language: "fr"`, `lang="fr"` on the element, or a page in any `fr-*` language. The builder and embed page offer French. Every French string is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
+
 - The two phone frame-rate tests time the page's own painting, by the median over 120 frames, instead of counting late frames, which a busy runner made fail without any change to the drawing.
 
 ## [3.3.0] - 2026-11-03
