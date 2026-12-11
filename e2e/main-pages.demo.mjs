@@ -30,6 +30,14 @@ async function openView(page, view) {
   await expect(page.locator(view.ready).first()).toBeVisible();
   await page.evaluate(async () => {
     await document.fonts.ready;
+    // Axe samples the current colours, including those in a transition.
+    const running = document
+      .getAnimations()
+      .filter(
+        (animation) =>
+          animation.playState === "running" && Number.isFinite(animation.effect?.getComputedTiming().endTime),
+      );
+    await Promise.allSettled(running.map((animation) => animation.finished));
   });
 }
 
