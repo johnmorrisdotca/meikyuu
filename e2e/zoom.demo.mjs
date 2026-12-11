@@ -153,11 +153,12 @@ test("a line is drawn while zoomed in, and a line held near the edge of the box 
   const box = await board(page).boundingBox();
   await page.mouse.move(head.x, head.y);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width - 10, head.y, { steps: 4 });
-  await page.waitForTimeout(350);
-  await page.mouse.up();
-  const [x1] = (await svg.getAttribute("viewBox")).split(" ").map(Number);
-  expect(x1).toBeGreaterThan(x0 + 0.5);
+  try {
+    await page.mouse.move(box.x + box.width - 10, head.y, { steps: 4 });
+    await expect.poll(async () => Number((await svg.getAttribute("viewBox")).split(" ")[0]) - x0).toBeGreaterThan(0.5);
+  } finally {
+    await page.mouse.up();
+  }
 });
 
 test("a huge maze stays smooth: only the walls on screen are in the page, and zooming it is quick", async ({
