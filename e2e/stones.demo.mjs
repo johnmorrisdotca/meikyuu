@@ -65,7 +65,7 @@ test("a board with stones has a Stone button, the progress says how many are lef
   await open(page, `?kind=maze&level=${LEVEL}`);
   await expect(page.locator(`${at("board")} [data-action="stone"]`)).toBeHidden();
   await expect(page.locator(`${at("board")} .mk-progress`)).not.toContainText("Stones");
-  await page.goto(`http://meikyuu.test/?kind=maze&level=${LEVEL}&stones=on`);
+  await page.goto(`/?kind=maze&level=${LEVEL}&stones=on`);
   await page.waitForSelector(`${at("board")}[data-ready="true"] .mk-box svg[viewBox]`);
   const button = page.locator(`${at("board")} [data-action="stone"]`);
   await expect(button).toBeVisible();

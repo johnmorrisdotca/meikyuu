@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { serve } from "./demo.mjs";
+import { demoOrigin, serve } from "./demo.mjs";
 
 test("the shared builder covers the labyrinth options and writes every host format", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await serve(page);
-  await page.goto("http://meikyuu.test/builder.html?lang=ja");
+  await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage meikyuu-board svg")).toBeVisible();
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
   await expect(page.locator("#bld-copy")).toHaveText("コードをコピー");
@@ -19,7 +19,7 @@ test("the shared builder covers the labyrinth options and writes every host form
 for (const kind of ["maze", "arrows", "mixed"])
   test(`the ${kind} daily level repeats in UTC`, async ({ page }) => {
     await serve(page);
-    await page.goto(`http://meikyuu.test/embed/?kind=${kind}&daily=2026-10-09&size=small`);
+    await page.goto(`/embed/?kind=${kind}&daily=2026-10-09&size=small`);
     const board = page.locator("meikyuu-board");
     await expect(board.locator("svg")).toBeVisible();
     const puzzle = await board.evaluate((element) => element.mount.puzzle());
@@ -31,9 +31,7 @@ for (const kind of ["maze", "arrows", "mixed"])
 test("properties preserve fit() and host drawing options without restarting play", async ({ page }) => {
   await serve(page);
   const label = '<img src=x onerror="bad">';
-  await page.goto(
-    `http://meikyuu.test/embed/?level=1&size=small&theme=dark&controls=false&label=${encodeURIComponent(label)}`,
-  );
+  await page.goto(`/embed/?level=1&size=small&theme=dark&controls=false&label=${encodeURIComponent(label)}`);
   const board = page.locator("meikyuu-board");
   await expect(board.locator("svg")).toBeVisible();
   await expect(board).toHaveAttribute("aria-label", label);
@@ -63,26 +61,28 @@ test("properties preserve fit() and host drawing options without restarting play
 });
 test("load messages are JSON-safe and copied iframe code fits a narrow article", async ({ page }) => {
   await serve(page);
-  await page.goto("http://meikyuu.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage meikyuu-board svg")).toBeVisible();
   await page.locator('#bld-formats [data-format="iframe"]').click();
   const code = (await page.locator("#bld-code").textContent())
-    .replaceAll("https://johnmorrisdotca.github.io/meikyuu/", "http://meikyuu.test/")
+    .replaceAll("https://johnmorrisdotca.github.io/meikyuu/", `${demoOrigin}/`)
     .replace('loading="lazy"', "");
-  await page.route("http://article.test/", (route) =>
+  const article = new URL(demoOrigin);
+  article.hostname = "article.test";
+  await page.route(article.href, (route) =>
     route.fulfill({
       contentType: "text/html",
-      body: `<style>body{margin:0;width:320px}</style><script>window.messages=[];addEventListener("message",event=>{if(event.origin==="http://meikyuu.test")messages.push(event.data);});</script>${code}`,
+      body: `<style>body{margin:0;width:320px}</style><script>window.messages=[];addEventListener("message",event=>{if(event.origin===${JSON.stringify(demoOrigin)})messages.push(event.data);});</script>${code}`,
     }),
   );
-  await page.goto("http://article.test/");
+  await page.goto(article.href);
   await expect(page.frameLocator("iframe").locator("meikyuu-board svg")).toBeVisible();
   await expect
     .poll(() => page.evaluate(() => window.messages.some((message) => message.type === "meikyuu-load")))
     .toBe(true);
   const message = await page.evaluate(() => window.messages.find((message) => message.type === "meikyuu-load"));
   expect(JSON.parse(JSON.stringify(message))).toEqual(message);
-  const child = page.frames().find((frame) => frame.url().startsWith("http://meikyuu.test/embed/"));
+  const child = page.frames().find((frame) => frame.url().startsWith(`${demoOrigin}/embed/`));
   expect(
     await child.evaluate(
       () =>
@@ -91,9 +91,7 @@ test("load messages are JSON-safe and copied iframe code fits a narrow article",
         window.localStorage.length === 0,
     ),
   ).toBe(true);
-  await page.goto(
-    "http://meikyuu.test/embed/?kind=invalid&level=-1&daily=2026-02-30&width=Infinity&recipe=not-a-recipe",
-  );
+  await page.goto("/embed/?kind=invalid&level=-1&daily=2026-02-30&width=Infinity&recipe=not-a-recipe");
   const board = page.locator("meikyuu-board");
   await expect(board.locator("svg")).toBeVisible();
   await expect(board).not.toHaveAttribute("daily", /.*/);

@@ -18,7 +18,7 @@ import { MEIKYUU_STYLE } from "./style.ts";
  */
 export const MEIKYUU_PLAY_STYLE = `${MEIKYUU_STYLE}
 .meikyuu-play {
-  --mkp-ink: #1f2320; --mkp-muted: #6b6f68; --mkp-rule: #ddd6c6; --mkp-surface: #fbf8f1; --mkp-accent: #b5452c; --mkp-good: #2f7a4f;
+  --mkp-ink: #1f2320; --mkp-muted: #666a63; --mkp-rule: #ddd6c6; --mkp-surface: #fbf8f1; --mkp-accent: #b5452c; --mkp-good: #2f7a4f;
   --mkp-gutter: 24px; --mkp-reserve: 200px;
   display: block; max-width: 100%; box-sizing: border-box; color: var(--mkp-ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;

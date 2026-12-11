@@ -130,11 +130,14 @@ test("sound: a sound is made for a step only when Sound is on, from the browser'
         return Promise.resolve();
       }
       createGain() {
-        return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: (to) => to };
+        return {
+          gain: { setValueAtTime: () => undefined, exponentialRampToValueAtTime: () => undefined },
+          connect: (to) => to,
+        };
       }
       createOscillator() {
         window.__tones += 1;
-        return { frequency: {}, connect: (to) => to, start() {}, stop() {} };
+        return { frequency: {}, connect: (to) => to, start: () => undefined, stop: () => undefined };
       }
     };
   });

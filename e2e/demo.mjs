@@ -9,6 +9,9 @@ import { expect } from "@playwright/test";
 import { buildMaze, solutionOf } from "../dist/index.js";
 import { levelOf } from "../dist/levels.js";
 import { MEIKYUU_TALL_LEVELS } from "../dist/levels-tall.js";
+import { demoOrigin } from "../playwright.config.mjs";
+
+export { demoOrigin };
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES = {
@@ -19,11 +22,11 @@ const TYPES = {
   ".svg": "image/svg+xml",
 };
 
-/** Serve `site/` to a page at http://meikyuu.test/. */
+/** Serve `site/` at the configured test origin without opening a socket. */
 export async function serve(page) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
-  await page.route("http://meikyuu.test/**", (route) => {
+  await page.route(`${demoOrigin}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -49,7 +52,7 @@ export const board = (page) => page.locator(`${at("board")} .mk-box`);
 export async function open(page, query = "") {
   const errors = listen(page);
   await serve(page);
-  await page.goto(`http://meikyuu.test/${query}`);
+  await page.goto(`/${query}`);
   await page.waitForSelector(`${at("board")}[data-ready="true"] .mk-box svg[viewBox]`);
   return errors;
 }
@@ -58,13 +61,13 @@ export async function open(page, query = "") {
 export async function bare(page, html, { lang = "en" } = {}) {
   const errors = listen(page);
   await serve(page);
-  await page.route("http://meikyuu.test/bare.html", (route) =>
+  await page.route(`${demoOrigin}/bare.html`, (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:12px;background:#2f5d4a;color:#fff;font-family:system-ui}</style></head><body>${html}<script type="module">import "./dist/element-define.js";</script></body></html>`,
     }),
   );
-  await page.goto("http://meikyuu.test/bare.html");
+  await page.goto("/bare.html");
   await page.waitForFunction(() => customElements.get("meikyuu-board") !== undefined);
   return errors;
 }

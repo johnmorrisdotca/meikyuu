@@ -93,11 +93,13 @@ Bug reports and ideas go in the [issues](https://github.com/johnmorrisdotca/meik
 ### Commands and rules
 
 ```sh
-pnpm check          # lint, types and tests: every maze level rebuilt, proved perfect and solved again
+pnpm check          # Biome, types, Vitest with coverage, build, tarball and source-size checks
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry
-pnpm test:demo      # build the demo and play it in a real browser, at a phone's width and a desk's
+MEIKYUU_TEST_PORT=8776 pnpm test:demo  # Playwright in Chromium and WebKit, with screenshots and axe
 pnpm docs:make      # rewrite docs/strings-ja.md after changing a word of the board
 ```
+
+Meikyuu takes its Biome rules from `@johnmorrisdotca/kazoku-ui/biome.json` and keeps the existing 120-column format. The coverage floors in `vitest.config.ts` may only rise.
 
 A change to a generator, to the seeded stream or to the measure changes mazes, so it fails the level tests: a level published
 keeps its number, and a recipe must rebuild the same maze for ever. Levels are only ever added to the end of a list (a new

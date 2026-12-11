@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Use the published family Biome configuration, enforce Vitest coverage floors and check the packed package in `pnpm check`. Pin pnpm and require a release-age window and an explicit allowlist for dependency install scripts.
+- Add Playwright screenshots and axe checks for the demo, embed builder, standalone embed and documentation. Improve text contrast and accessible labels on the demo and embed.
+
 ## [3.4.0] - 2026-12-06
 
 ### Added

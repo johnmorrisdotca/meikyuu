@@ -15,11 +15,11 @@
     },
     "./element": {
       "minified": 174947,
-      "gzip": 55611
+      "gzip": 55612
     },
     "./element/define": {
       "minified": 174952,
-      "gzip": 55609
+      "gzip": 55610
     },
     "./levels": {
       "minified": 67869,
@@ -42,8 +42,8 @@
       "gzip": 22193
     },
     "./3d/play": {
-      "minified": 99875,
-      "gzip": 33242
+      "minified": 99887,
+      "gzip": 33251
     },
     "./3d/levels": {
       "minified": 76250,

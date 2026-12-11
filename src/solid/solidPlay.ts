@@ -55,9 +55,9 @@ export function bindSolidPlay(s: SolidSession): void {
       one.setAttribute("aria-label", s.say(key));
     s.pad.setAttribute("aria-label", s.say("turnPadLabel"));
     s.faceButton.textContent = s.say("faceMe");
-    s.faceButton.setAttribute("aria-label", s.say("faceMeLabel"));
+    s.faceButton.setAttribute("aria-description", s.say("faceMeLabel"));
     s.turnOnlyButton.textContent = s.say("solidTurnMode");
-    s.turnOnlyButton.setAttribute("aria-label", s.say("solidTurnModeLabel"));
+    s.turnOnlyButton.setAttribute("aria-description", s.say("solidTurnModeLabel"));
     s.turnOnlyButton.setAttribute("aria-pressed", String(s.turnOnly));
     s.turnOnlyButton.hidden = !s.drawable;
     s.fitButton.textContent = s.say("fit");
