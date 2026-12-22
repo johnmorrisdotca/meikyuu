@@ -127,11 +127,11 @@ export const MEIKYUU_TAGS: Readonly<Record<MeikyuuTagId, MeikyuuTagDefinition>> 
   },
   "mixed-puzzle": {
     en: "Mixed puzzle",
-    ja: "混合パズル",
-    reading: "こんごうぱずる",
+    ja: "ミックスパズル",
+    reading: "みっくすぱずる",
     fr: "Casse-tête mixte",
     parent: "puzzle",
-    search: { en: ["mixed board", "arrows and maze"], ja: ["矢印と迷路", "ミックス"], fr: ["mixte", "flèches et labyrinthe"] },
+    search: { en: ["mixed board", "arrows and maze"], ja: ["矢印と迷路", "ミックス", "混合"], fr: ["mixte", "flèches et labyrinthe"] },
   },
   "solid-maze": {
     en: "3D maze",
@@ -251,11 +251,11 @@ export const MEIKYUU_TAGS: Readonly<Record<MeikyuuTagId, MeikyuuTagDefinition>> 
   },
   moon: {
     en: "Moon",
-    ja: "月形",
-    reading: "つきがた",
+    ja: "三日月形",
+    reading: "みかづきがた",
     fr: "Lune",
     parent: "shaped",
-    search: { en: ["moon shaped", "crescent"], ja: ["月", "三日月", "みかづき"], fr: ["croissant de lune"] },
+    search: { en: ["moon shaped", "crescent"], ja: ["月", "月形", "三日月", "みかづき"], fr: ["croissant de lune"] },
   },
   hexagon: {
     en: "Big hexagon",
@@ -287,7 +287,7 @@ export const MEIKYUU_TAGS: Readonly<Record<MeikyuuTagId, MeikyuuTagDefinition>> 
     reading: "きゅう",
     fr: "Sphère",
     parent: "solid-maze",
-    search: { en: ["ball", "globe"], ja: ["球体", "ボール", "まるいたま"], fr: ["boule"] },
+    search: { en: ["ball", "globe"], ja: ["球体", "ボール", "丸い玉"], fr: ["boule"] },
   },
   tetrahedron: {
     en: "Tetrahedron",
@@ -323,11 +323,11 @@ export const MEIKYUU_TAGS: Readonly<Record<MeikyuuTagId, MeikyuuTagDefinition>> 
   },
   trapezohedron: {
     en: "Trapezohedron",
-    ja: "五角偏方面体",
-    reading: "ごかくへんほうめんたい",
+    ja: "ねじれ双五角錐",
+    reading: "ねじれそうごかくすい",
     fr: "Trapézoèdre",
     parent: "solid-maze",
-    search: { en: ["d10", "ten-sided die"], ja: ["10面", "十面体"], fr: ["d10"] },
+    search: { en: ["d10", "ten-sided die"], ja: ["ねじれ双角錐", "10面", "十面体"], fr: ["d10"] },
   },
   dodecahedron: {
     en: "Dodecahedron",
@@ -347,11 +347,11 @@ export const MEIKYUU_TAGS: Readonly<Record<MeikyuuTagId, MeikyuuTagDefinition>> 
   },
   bipyramid: {
     en: "Bipyramid",
-    ja: "八角両錐",
-    reading: "はっかくりょうすい",
+    ja: "双八角錐",
+    reading: "そうはっかくすい",
     fr: "Bipyramide",
     parent: "solid-maze",
-    search: { en: ["d16", "sixteen-sided die"], ja: ["両錐", "16面"], fr: ["d16"] },
+    search: { en: ["d16", "sixteen-sided die"], ja: ["双角錐", "八角両錐", "16面"], fr: ["d16"] },
   },
   icositetrahedron: {
     en: "Icositetrahedron",
@@ -415,10 +415,10 @@ export const MEIKYUU_TAGS: Readonly<Record<MeikyuuTagId, MeikyuuTagDefinition>> 
   },
   "locked-arrows": {
     en: "Locked arrows",
-    ja: "ロックされた矢印",
-    reading: "ろっくされたやじるし",
+    ja: "鍵つきの矢印",
+    reading: "かぎつきのやじるし",
     fr: "Flèches verrouillées",
-    search: { en: ["locks", "locked"], ja: ["ロック", "錠"], fr: ["verrous"] },
+    search: { en: ["locks", "locked"], ja: ["ロック", "錠", "ロックされた矢印"], fr: ["verrous"] },
   },
   "depth-first": {
     en: "Depth-first",
@@ -431,15 +431,15 @@ export const MEIKYUU_TAGS: Readonly<Record<MeikyuuTagId, MeikyuuTagDefinition>> 
     en: "Hunt and kill",
     ja: "ハントアンドキル法",
     reading: "はんとあんどきるほう",
-    fr: "Chasse et abat",
+    fr: "Chasse et abattage",
     search: { en: ["hunt"], ja: ["ハントアンドキル"], fr: ["chasse"] },
   },
   "growing-tree": {
     en: "Growing tree",
-    ja: "成長木法",
-    reading: "せいちょうぎほう",
-    fr: "Arbre croissant",
-    search: { en: ["growing tree algorithm"], ja: ["グローイングツリー"], fr: ["arbre grandissant"] },
+    ja: "グローイングツリー法",
+    reading: "ぐろーいんぐつりーほう",
+    fr: "Arbre en croissance",
+    search: { en: ["growing tree algorithm"], ja: ["グローイングツリー", "成長木法"], fr: ["algorithme de l'arbre en croissance"] },
   },
   prim: {
     en: "Prim's algorithm",
@@ -467,7 +467,7 @@ export const MEIKYUU_TAGS: Readonly<Record<MeikyuuTagId, MeikyuuTagDefinition>> 
     ja: "Eller法",
     reading: "えらーほう",
     fr: "Algorithme d'Eller",
-    search: { en: ["eller"], ja: ["Eller"], fr: ["eller"] },
+    search: { en: ["eller"], ja: ["Eller", "エラーのアルゴリズム"], fr: ["eller"] },
   },
   small: {
     en: "Small",

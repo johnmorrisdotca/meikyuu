@@ -173,8 +173,8 @@ Made from `src/tags.data.ts`: each tag's name and the other words that find it.
 | `keys` | Collect the keys | Ramasser les clés | keys, keys and gates, key maze | clés, clé |
 | `locked-arrows` | Locked arrows | Flèches verrouillées | locks, locked | verrous |
 | `depth-first` | Depth-first | Parcours en profondeur | backtracker, recursive backtracker, depth first search | exploration en profondeur, retour sur trace |
-| `hunt-and-kill` | Hunt and kill | Chasse et abat | hunt | chasse |
-| `growing-tree` | Growing tree | Arbre croissant | growing tree algorithm | arbre grandissant |
+| `hunt-and-kill` | Hunt and kill | Chasse et abattage | hunt | chasse |
+| `growing-tree` | Growing tree | Arbre en croissance | growing tree algorithm | algorithme de l'arbre en croissance |
 | `prim` | Prim's algorithm | Algorithme de Prim | prim | prim |
 | `kruskal` | Kruskal's algorithm | Algorithme de Kruskal | kruskal | kruskal |
 | `wilson` | Wilson's algorithm | Algorithme de Wilson | wilson | wilson |

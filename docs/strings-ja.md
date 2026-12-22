@@ -134,7 +134,7 @@ Made from `src/tags.data.ts`: each tag's name and the other words that find it.
 | `one-player` | One player | 一人用 (ひとりよう) | single player, solo, 1 player | 一人で遊ぶ, ひとりであそぶ, 1人用 |
 | `maze` | Maze | 迷路 (めいろ) | mazes, labyrinth | 迷宮, めいきゅう |
 | `arrow-puzzle` | Arrow puzzle | 矢印パズル (やじるしぱずる) | arrows, arrow maze | 矢印, やじるし |
-| `mixed-puzzle` | Mixed puzzle | 混合パズル (こんごうぱずる) | mixed board, arrows and maze | 矢印と迷路, ミックス |
+| `mixed-puzzle` | Mixed puzzle | ミックスパズル (みっくすぱずる) | mixed board, arrows and maze | 矢印と迷路, ミックス, 混合 |
 | `solid-maze` | 3D maze | 立体迷路 (りったいめいろ) | solid maze, 3d maze, surface maze | 3D迷路, 立体 |
 | `dice` | Dice | サイコロ (さいころ) | die, dice maze, polyhedron | ダイス, 多面体, ためんたい |
 | `tall` | Tall maze | 縦長 (たてなが) | tall, portrait, phone maze | 縦長迷路, 縦長の迷路 |
@@ -150,19 +150,19 @@ Made from `src/tags.data.ts`: each tag's name and the other words that find it.
 | `ring` | Ring | 輪 (わ) | ring shaped | リング, 輪っか |
 | `diamond` | Diamond | ひし形 (ひしがた) | diamond shaped, rhombus | 菱形, ダイヤ形 |
 | `cross` | Cross | 十字 (じゅうじ) | cross shaped, plus shaped | 十字形, じゅうじがた |
-| `moon` | Moon | 月形 (つきがた) | moon shaped, crescent | 月, 三日月, みかづき |
+| `moon` | Moon | 三日月形 (みかづきがた) | moon shaped, crescent | 月, 月形, 三日月, みかづき |
 | `hexagon` | Big hexagon | 大きな六角形 (おおきなろっかくけい) | hexagon outline | 大六角形 |
 | `pyramid` | Pyramid | ピラミッド (ぴらみっど) | pyramid shaped | 山形, やまがた |
 | `cube` | Cube | 立方体 (りっぽうたい) | d6, six-sided die | キューブ, 6面, 六面 |
-| `sphere` | Sphere | 球 (きゅう) | ball, globe | 球体, ボール, まるいたま |
+| `sphere` | Sphere | 球 (きゅう) | ball, globe | 球体, ボール, 丸い玉 |
 | `tetrahedron` | Tetrahedron | 正四面体 (せいしめんたい) | d4, four-sided die | 四面体, 4面 |
 | `octahedron` | Octahedron | 正八面体 (せいはちめんたい) | d8, eight-sided die | 八面体, 8面 |
 | `icosahedron` | Icosahedron | 正二十面体 (せいにじゅうめんたい) | d20, twenty-sided die | 二十面体, 20面 |
 | `prism` | Triangular prism | 三角柱 (さんかくちゅう) | prism, d3 | 角柱, 3面 |
-| `trapezohedron` | Trapezohedron | 五角偏方面体 (ごかくへんほうめんたい) | d10, ten-sided die | 10面, 十面体 |
+| `trapezohedron` | Trapezohedron | ねじれ双五角錐 (ねじれそうごかくすい) | d10, ten-sided die | ねじれ双角錐, 10面, 十面体 |
 | `dodecahedron` | Dodecahedron | 正十二面体 (せいじゅうにめんたい) | d12, twelve-sided die | 十二面体, 12面 |
 | `rhombic-dodecahedron` | Rhombic dodecahedron | 菱形十二面体 (ひしがたじゅうにめんたい) | rhombic | ひし形十二面体 |
-| `bipyramid` | Bipyramid | 八角両錐 (はっかくりょうすい) | d16, sixteen-sided die | 両錐, 16面 |
+| `bipyramid` | Bipyramid | 双八角錐 (そうはっかくすい) | d16, sixteen-sided die | 双角錐, 八角両錐, 16面 |
 | `icositetrahedron` | Icositetrahedron | 凧形二十四面体 (たこがたにじゅうしめんたい) | d24, twenty-four-sided die | 二十四面体, 24面 |
 | `triacontahedron` | Triacontahedron | 菱形三十面体 (ひしがたさんじゅうめんたい) | d30, thirty-sided die | 三十面体, 30面 |
 | `box` | Box | 直方体 (ちょくほうたい) | cuboid, brick | 箱, はこ |
@@ -171,14 +171,14 @@ Made from `src/tags.data.ts`: each tag's name and the other words that find it.
 | `to-goal` | Find the goal | ゴールを探す (ごーるをさがす) | goal, goal puzzle | ゴール, ごーる |
 | `centre-out` | Out from the centre | 中心から外へ (ちゅうしんからそとへ) | centre out, center out, escape from the middle | 中心から脱出, まんなかから |
 | `keys` | Collect the keys | 鍵を集める (かぎをあつめる) | keys, keys and gates, key maze | 鍵, かぎ, カギ集め |
-| `locked-arrows` | Locked arrows | ロックされた矢印 (ろっくされたやじるし) | locks, locked | ロック, 錠 |
+| `locked-arrows` | Locked arrows | 鍵つきの矢印 (かぎつきのやじるし) | locks, locked | ロック, 錠, ロックされた矢印 |
 | `depth-first` | Depth-first | 穴掘り法 (あなほりほう) | backtracker, recursive backtracker, depth first search | 深さ優先, ふかさゆうせん |
 | `hunt-and-kill` | Hunt and kill | ハントアンドキル法 (はんとあんどきるほう) | hunt | ハントアンドキル |
-| `growing-tree` | Growing tree | 成長木法 (せいちょうぎほう) | growing tree algorithm | グローイングツリー |
+| `growing-tree` | Growing tree | グローイングツリー法 (ぐろーいんぐつりーほう) | growing tree algorithm | グローイングツリー, 成長木法 |
 | `prim` | Prim's algorithm | プリム法 (ぷりむほう) | prim | プリム |
 | `kruskal` | Kruskal's algorithm | クラスカル法 (くらすかるほう) | kruskal | クラスカル |
 | `wilson` | Wilson's algorithm | ウィルソン法 (うぃるそんほう) | wilson | ウィルソン |
-| `eller` | Eller's algorithm | Eller法 (えらーほう) | eller | Eller |
+| `eller` | Eller's algorithm | Eller法 (えらーほう) | eller | Eller, エラーのアルゴリズム |
 | `small` | Small | 小さい (ちいさい) | little, mini | 小型, ミニ |
 | `medium-size` | Medium size | 中くらい (ちゅうくらい) | mid-size | 中型, ちゅうがた |
 | `large` | Large | 大きい (おおきい) | big | 大型, おおがた |
