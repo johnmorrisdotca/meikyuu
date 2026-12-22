@@ -1,6 +1,6 @@
 # Architecture: the source tree
 
-The file-by-file tree of Meikyuu's source, from [the README's Architecture section](../README.md#architecture). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
+The file-by-file tree of Meikyuu's source, from [the README's Architecture section](../README.md#architecture--構成). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
 
 Everything that decides a maze or a game is a plain function over a cell graph, with no DOM. The drawing is SVG text in an entry of its own,
 so a server that only builds mazes never loads it, and the page's part (the mount and the element) is another.
@@ -26,6 +26,8 @@ src/
 ├── arrows.ts         arrow puzzles: made backwards so that all can be cleared, locked arrows, and their measure
 ├── arrowGame.ts      an arrow puzzle in play as pure functions: tapping, hearts, locks, hint, undo
 ├── mixed.ts          a mixed puzzle: arrows with locks, and a labyrinth whose button unlocks them
+├── catalogue.ts      the "/catalogue" entry: every level of every list with its tags, found by text and counted
+├── tags.data.ts      the tags of the catalogue: their names and search words in English, Japanese and French
 ├── levels.ts         the "/levels" entry: the three lists, found by kind and number, and the maze list by size
 ├── levels-tall.ts    the "/levels/tall" entry: the 1,536 tall maze levels
 ├── levels-colossal.ts the "/levels/colossal" entry: the 256 colossal maze levels

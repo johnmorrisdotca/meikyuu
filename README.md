@@ -5,6 +5,9 @@
 <p align="center"><strong>A maze game for JavaScript and TypeScript.</strong><br>
 Draw a line through over a thousand mazes, and as many tall ones for a phone held upright, with a finger or the mouse: squares, hexagons, triangles, circles and shapes cut out of them (a heart, a leaf, a star), from a few cells to thousands, and mazes over the whole surface of dice and shapes (a cube, a d12, a globe, a torus, a star, a heart) that you turn to follow your line round, each level a short recipe that rebuilds the same maze in every browser. Seven algorithms, a difficulty measure, a score for how hard each is to play, lists that never get easier, zoom and pan, and arrow puzzles too. The maze drawn as SVG and played in any page with one call or one tag. No dependencies.</p>
 
+<p align="center"><strong>JavaScript と TypeScript 向けの迷路ゲームです。</strong><br>
+指かマウスで線を引いて、1,000を超える迷路と、スマートフォンを縦に持って遊ぶ同じくらいの数の縦長の迷路を解きます。四角、六角、三角、円、そこから切り抜いた形（ハート、葉、星）が、数マスから何千マスまであり、回して線を追うサイコロや形（立方体、d12、地球儀、トーラス、星、ハート）の表面全体の迷路もあります。どの問題も、どのブラウザでも同じ迷路を作り直す短いレシピです。7つの生成方法、難しさの測定、遊ぶ難しさの点、やさしくなることのない一覧、拡大と移動、矢印パズルもあります。迷路は SVG で描き、呼び出し1つかタグ1つでどのページでも遊べます。依存パッケージはありません。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/meikyuu/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/meikyuu/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/meikyuu"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/meikyuu?color=2f5d4a"></a>
@@ -24,14 +27,14 @@ Draw a line through over a thousand mazes, and as many tall ones for a phone hel
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/hero-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/hero-desk-light.webp" alt="A heart-shaped maze of 602 cells on a desk, under the demo's header with its language chooser, Docs link and cloth swatches and its choosers by shape, size and way to play: the maze on green felt with a green line drawn from its entrance a good part of the way, and the Undo, Restart and Hint buttons under it." width="720">
 </picture>
-<br><em>Level 397, a heart-shaped maze, part of the way drawn, on a desk.</em>
+<br><em>Level 397, a heart-shaped maze, part of the way drawn, on a desk.<br>パソコン画面の問題397。ハート形の迷路を途中まで描いたところです。</em>
 </td>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/hero-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/hero-phone-light.webp" alt="A huge square maze on a phone, in Japanese: zoomed in to a few dozen cells across, with a green line drawn out from the middle of it, and under the board the Undo, Restart and Hint buttons and the zoom pad." width="220">
 </picture>
-<br><em>A huge maze on a phone, zoomed in, in Japanese, in the device's light or dark.</em>
+<br><em>A huge maze on a phone, zoomed in, in Japanese, in the device's light or dark.<br>スマートフォンの大きな迷路。拡大した日本語表示で、端末のライトとダークに合わせます。</em>
 </td>
 </tr>
 </table>
@@ -42,7 +45,9 @@ mazes of thousands of cells that take a good while, zoomed with a pinch or the w
 It is a package for making, drawing and playing mazes of any shape, and the game built from it, which is in
 [the demo](https://johnmorrisdotca.github.io/meikyuu/) with nothing to install.
 
-## In 30 seconds
+Meikyuu は、線を引いて抜ける迷路です。スタートを押してドラッグすると、線は通路に沿ってマスに吸い付き、壁は通り抜けず、戻るように引くと短くなります。問題は、すぐ解ける3×3から、解くのに時間がかかる何千マスの迷路まであり、ピンチやホイールで拡大し、2本指で移動します。どんな形の迷路も作り、描き、遊べるパッケージと、それで作ったゲームで、[デモ](https://johnmorrisdotca.github.io/meikyuu/)は何もインストールせずに遊べます。
+
+## In 30 seconds / 30秒で
 
 ```sh
 npm install @johnmorrisdotca/meikyuu
@@ -61,41 +66,35 @@ playSolution(newMazeGame(maze)).solved;        // true: the game's own rules, a 
 
 And in a page, a level to play, by touch and mouse, with nothing else to set up:
 
+ページに、ほかの準備なしで、タッチとマウスで遊べる問題を置くこともできます。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/meikyuu@3/dist/element-define.js"></script>
 <meikyuu-board level="40" board="wood" tap></meikyuu-board>
 ```
 
-## Who it is for
+## Who it is for / こんな人向け
 
 - **Game and puzzle sites** that want a maze game with the rules already right: levels everybody plays alike,
   in order of difficulty, a line a finger can draw, zoom for the big ones, and its words in English, Japanese and French.
+  **ゲームやパズルのサイト**：ルールが最初から正しく作られた迷路ゲームがほしい場合に向いています。誰もが同じ問題をやさしい順に遊べ、指で線を引け、大きな問題は拡大でき、言葉は英語、日本語、フランス語です。
 - **Anyone making mazes**, who wants one generator that runs over any cell graph, seven algorithms to choose a texture from,
   shapes cut out of a grid, and a measure of how hard what came out is.
+  **迷路を作る人**：どんなマスのつながりにも使える1つの生成器、質感を選べる7つの生成方法、格子から切り抜いた形、できた迷路の難しさを測る仕組みがほしい場合に向いています。
 - **Pages that just want a picture**: a maze, with its line and its solution, drawn as SVG text with no page needed.
+  **絵がほしいだけのページ**：迷路と、その線や解答を、ページがなくても SVG の文字列として描けます。
 
-## Features
+## Features / 機能
 
-- **A thousand mazes, then arrow puzzles and mixed ones.** 1,024 maze levels, 300 arrow levels and 100 mixed levels: four sizes of 256 mazes, each size in the order of its score, 0 to 100, for how hard it is to play, which counts how much of the map the answer covers.
-- **Tall mazes for a phone held upright.** 1,536 portrait levels, in six sizes of 256 (6×9 to 20×30 cells), that lie down by themselves on a wide screen (`orientation`) without changing the maze or its line.
-- **Colossal mazes.** Two more lists, in an entry of their own (`/levels/colossal`): 128 square mazes of about ten thousand cells (a hundred across or so, every shape) and 128 tall ones 64 across and 96 down, each a recipe that builds in about twenty milliseconds, drawn and played with the same zoom, gutters and panning as any other.
-- **Mazes over a solid.** A perfect maze over the whole surface of a die (a d3 to a d30: the cube, the dodecahedron, the ten-sided trapezohedron, the icosahedron and more) or a shape (a globe, a box, a cross of cubes, a ring, a torus, a star, a heart): 18 solids, 5,760 levels in five sizes to a solid, up to four thousand cells (`/3d`, `/3d/play`, `/3d/levels`), drawn in 3D on a canvas, turned by dragging, by arrows and by two fingers, with the line crossing from face to face over the edges and the solid turning by itself to keep the end of the line in view. The answer is a list of cells, the same however the solid is turned.
-- **Stones.** A marble (`stones` option) laid beside the line on a passage the player has given up on, which the line cannot enter: a helper for the big mazes, never a pen. Laid within `reach` cells of the line (2 by default), as many as `limit` allows, by the Stone button, by pressing and holding, or by Shift and an arrow key. Part of Undo, Restart and a saved run, never of the maze or its answer.
-- **Made for a thumb.** Always some page beside the board to scroll by, touches kept only by the board, a pinch to zoom, two fingers to move a zoomed maze, and the view following a line drawn to the edge.
-- **Every shape.** Squares, hexagons, triangles and circles, and shapes cut out of them (a heart, a leaf, a star, a ring, a diamond, a cross, a moon), from a few cells to thousands.
-- **Four ways to play**: in and out through the wall, find the goal, out from the centre, and collect the keys on the way.
-- **Seven algorithms** with a texture each, one generator over any cell graph, and a measure of how hard what came out is.
-- **A level is a recipe**, a short string that rebuilds the same maze in every browser and every Node, for ever. Never a drawing.
-- **Drawn as SVG text**, in an entry of its own: six boards and five line colours, with the maze, the line, a hint and the solution.
-- **Played by drawing a line** with a finger or the mouse: it follows the corridors, cannot pass a wall, and drawing back shortens it. Zoom and pan for the big ones, a hint, undo, and keys on the keyboard, as one function call (`mountMeikyuu`) or one tag (`<meikyuu-board>`).
-- **Optional sounds**, made in the browser by the Web Audio API: no recordings, so nothing to fetch and nothing to credit.
-- **Reduced motion respected**, and nothing the player touches can be selected.
-- **English, Japanese and French** in the board's words and the shapes' names; English and Japanese in the demo.
-- **No dependencies**, no network requests, and nothing stored outside the page it is in.
+Maze, tall, colossal and solid levels, stones, the ways to play, the shapes, drawing and playing are described one by one in [features.md](docs/guides/features.md).
 
-### What's in it
+迷路、縦長、超巨大、立体の問題、石、遊び方、形、描画、遊ぶ機能は、次のガイドで1つずつ説明しています：[日本語版](docs/guides/ja/features.md)。
+
+### What's in it / 内容
 
 Each picture is a board the package draws, taken from [the demo](https://johnmorrisdotca.github.io/meikyuu/) with `pnpm screenshots:readme`, in light and dark. The levels are named by what they are and their lines are drawn along their own way, so the same pictures come again. Squares, circles, the other cut-out shapes, the colossal mazes and the stones are in [the pages for them](docs/MORE-MAZES.md).
+
+どの画像もパッケージが描く盤で、`pnpm screenshots:readme` を使って[デモ](https://johnmorrisdotca.github.io/meikyuu/)からライトとダークで撮っています。問題は中身で名前を付けて、線は正しい道に沿って引くので、何度撮っても同じ画像になります。四角、円、そのほかの切り抜いた形、超巨大な迷路、石は、[それぞれの説明ページ](docs/MORE-MAZES.md)にあります。
 
 <table>
 <tr>
@@ -104,21 +103,21 @@ Each picture is a board the package draws, taken from [the demo](https://johnmor
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/hexagons-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/hexagons-desk-light.webp" alt="A maze of hexagonal cells, six neighbours each, drawn in black walls on pale paper with a green line part way through it." width="300">
 </picture>
-<br><em><strong>Hexagons</strong>: six ways out of every cell.</em>
+<br><em><strong>Hexagons</strong>: six ways out of every cell.<br><strong>六角</strong>：どのマスからも6方向に進めます。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/triangles-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/triangles-desk-light.webp" alt="A maze of triangular cells pointing up and down in turn, three neighbours each, with a green line part way through." width="300">
 </picture>
-<br><em><strong>Triangles</strong>: three ways out of every cell.</em>
+<br><em><strong>Triangles</strong>: three ways out of every cell.<br><strong>三角</strong>：どのマスからも3方向に進めます。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/circle-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/circle-desk-light.webp" alt="A circular maze of rings round a middle cell, each ring with more cells than the one inside it, and a green line drawn part way." width="300">
 </picture>
-<br><em><strong>Circles</strong>: rings round a middle cell.</em>
+<br><em><strong>Circles</strong>: rings round a middle cell.<br><strong>円</strong>：中央のマスを囲む輪です。</em>
 </td>
 </tr>
 <tr>
@@ -127,21 +126,21 @@ Each picture is a board the package draws, taken from [the demo](https://johnmor
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/leaf-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/leaf-desk-light.webp" alt="A maze cut out in the outline of a leaf, square cells inside it, with a green line drawn part way." width="300">
 </picture>
-<br><em><strong>Shapes cut out</strong>: a heart, a leaf, a star, a ring, a diamond, a cross, a moon.</em>
+<br><em><strong>Shapes cut out</strong>: a heart, a leaf, a star, a ring, a diamond, a cross, a moon.<br><strong>切り抜いた形</strong>：ハート、葉、星、輪、ひし形、十字、月。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/keys-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/keys-desk-light.webp" alt="A maze in which the player must pick up a key on the way to the door: a rectangular maze with a small gold key in a side branch and the green line part way." width="300">
 </picture>
-<br><em><strong>Keys</strong>: every key costs a detour.</em>
+<br><em><strong>Keys</strong>: every key costs a detour.<br><strong>鍵</strong>：鍵を取るたびに回り道になります。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/arrows-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/arrows-desk-light.webp" alt="An arrow puzzle: a picture made of arrow paths on a pale board, each arrow ready to be tapped and to slide off the way its head points." width="300">
 </picture>
-<br><em><strong>Arrow puzzles</strong>: tap an arrow; clear them all.</em>
+<br><em><strong>Arrow puzzles</strong>: tap an arrow; clear them all.<br><strong>矢印パズル</strong>：矢をタップして、すべて出します。</em>
 </td>
 </tr>
 <tr>
@@ -150,21 +149,21 @@ Each picture is a board the package draws, taken from [the demo](https://johnmor
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/mixed-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/mixed-desk-light.webp" alt="A mixed puzzle: an arrow puzzle with some arrows locked, and a small labyrinth beside it with the unlock button hidden deep inside." width="300">
 </picture>
-<br><em><strong>Mixed</strong>: an arrow puzzle, and a labyrinth that frees its locked arrows.</em>
+<br><em><strong>Mixed</strong>: an arrow puzzle, and a labyrinth that frees its locked arrows.<br><strong>ミックス</strong>：矢印パズルと、鍵のかかった矢を解除する迷宮です。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/tall-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/tall-phone-light.webp" alt="A tall maze on a phone, taller than wide, with a line drawn part way down it, the board a little narrower than the page so that the page can be scrolled beside it." width="220">
 </picture>
-<br><em><strong>Tall mazes</strong>, for a phone held upright.</em>
+<br><em><strong>Tall mazes</strong>, for a phone held upright.<br><strong>縦長の迷路</strong>。スマートフォンを縦に持って遊びます。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/dodecahedron-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/dodecahedron-desk-light.webp" alt="A maze over a dodecahedron, the twelve-sided die: walls drawn on each pentagonal face cut into five squares, and the start marked by a green disc." width="300">
 </picture>
-<br><em><strong>A d12</strong>: a maze over the surface of a die, turned by dragging.</em>
+<br><em><strong>A d12</strong>: a maze over the surface of a die, turned by dragging.<br><strong>d12</strong>：サイコロの表面の迷路で、ドラッグして回します。</em>
 </td>
 </tr>
 <tr>
@@ -173,23 +172,25 @@ Each picture is a board the package draws, taken from [the demo](https://johnmor
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/torus-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/torus-desk-light.webp" alt="A maze over a torus, a doughnut: walls drawn round the ring and through its hole, and the start marked by a green disc." width="300">
 </picture>
-<br><em><strong>A torus</strong>: a doughnut, whose far side shows through.</em>
+<br><em><strong>A torus</strong>: a doughnut, whose far side shows through.<br><strong>トーラス</strong>：ドーナツ形で、向こう側が透けて見えます。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/heart-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/meikyuu/main/docs/images/heart-desk-light.webp" alt="A maze over a heart, a rounded solid with a cleft at the top, with walls drawn over its surface and the start marked by a green disc." width="300">
 </picture>
-<br><em><strong>A heart</strong>, a star, a cross, a ring and a box too.</em>
+<br><em><strong>A heart</strong>, a star, a cross, a ring and a box too.<br><strong>ハート</strong>、星、十字、輪、箱もあります。</em>
 </td>
 </tr>
 </table>
 
 [Build a fixed or daily puzzle embed](https://johnmorrisdotca.github.io/meikyuu/builder.html). `size`, `width`, `theme` and `label` control display; `daily` selects a UTC level. The [embed guide](docs/embeds.md) explains properties and event messages.
 
-## Use it in your project
+[固定パズルや日替わりパズルの埋め込みを作る](https://johnmorrisdotca.github.io/meikyuu/builder.html)ページもあります。表示は `size`、`width`、`theme`、`label` で指定し、`daily` は UTC の日付の問題を選びます。プロパティとイベントのメッセージは[埋め込みガイド](docs/embeds.md)で説明しています。
 
-### Install under another name
+## Use it in your project / プロジェクトで使う
+
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install maze@npm:@johnmorrisdotca/meikyuu
@@ -200,7 +201,7 @@ import { buildMaze } from "maze";
 console.log(buildMaze({shape:"square",w:5,h:5,algorithm:"backtracker",mode:"to-goal",seed:42}).grid.cells);
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/meikyuu
@@ -216,62 +217,21 @@ yarn add @johnmorrisdotca/meikyuu
 
 A page with no bundler loads the board as a tag from a CDN, naming the major version so that a release that changes what you use is one you choose:
 
+バンドラーを使わないページでは、CDN から盤をタグとして読み込みます。メジャーバージョンを指定するので、使い方が変わるリリースは自分で選んで取り入れられます。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/meikyuu@3/dist/element-define.js"></script>
 ```
 
-Entry points, so a page loads only what it uses:
+Every entry point, the maze grid, the game as pure functions and rebuilding a level on a server are in [functions.md](docs/guides/functions.md).
 
-| Entry | What is in it |
-| --- | --- |
-| `@johnmorrisdotca/meikyuu` | The rules and the making, no page needed: grids, algorithms, mazes, the measure, the game, arrows, mixed puzzles, recipe codes |
-| `@johnmorrisdotca/meikyuu/draw` | A maze or an arrow board as SVG text, the boards and line colours, the style, the words in English, Japanese and French |
-| `@johnmorrisdotca/meikyuu/play` | `mountMeikyuu`, the style of a playable board, the sounds, the arithmetic of zoom and pan |
-| `@johnmorrisdotca/meikyuu/element` | The `<meikyuu-board>` class |
-| `@johnmorrisdotca/meikyuu/element/define` | Defines the tag on the page, for its effect |
-| `@johnmorrisdotca/meikyuu/levels` | The three numbered lists of levels, and finding a level |
-| `@johnmorrisdotca/meikyuu/levels/tall` | The 1,536 tall (portrait) maze levels, in six sizes |
-| `@johnmorrisdotca/meikyuu/levels/colossal` | The 256 colossal maze levels (about ten thousand cells): 128 square and 128 tall |
-| `@johnmorrisdotca/meikyuu/levels/legacy` | The 1,000 maze levels of 1.0.0, and where each went |
-| `@johnmorrisdotca/meikyuu/3d` | Mazes over the surface of a solid, no page needed: the graph of a cube, a globe or a solid of triangles, the maze on it, how hard it is, where a turned solid lands on a picture and which cell a point is on, the checker, a still as SVG |
-| `@johnmorrisdotca/meikyuu/3d/play` | `mountSolid`: a solid to turn and draw on in any element, with its buttons, words and events |
-| `@johnmorrisdotca/meikyuu/3d/levels` | The levels of the first five solids (cube, globe, tetrahedron, octahedron, icosahedron): 64 for each of five sizes |
-| `@johnmorrisdotca/meikyuu/3d/levels/dice` | The levels of the seven further dice: the prism (d3), d10, two d12, d16, d24 and d30 |
-| `@johnmorrisdotca/meikyuu/3d/levels/shapes` | The levels of the six shapes: a box, a cross, a ring, a torus, a star and a heart |
-| `@johnmorrisdotca/meikyuu/3d/levels/all` | Every solid's levels, 5,760 of them, in one file (a page showing one solid loads that solid's) |
-| `@johnmorrisdotca/meikyuu/3d/levels/recipes` | The recipe of each of the 5,760 solid levels and nothing else, 50 KB, for a server to say which is which |
+すべてのエントリーポイント、マスの格子、関数で扱うゲーム、サーバーで問題を作り直す方法は次のガイドにあります：[日本語版](docs/guides/ja/functions.md)。
 
-```ts
-import { buildMaze, carveMaze, gridOf, MEIKYUU_SHAPES } from "@johnmorrisdotca/meikyuu";
-
-const maze = buildMaze({ shape: "hexagon", w: 6, h: 6, algorithm: "kruskal", mode: "centre-out", seed: 3 });
-maze.grid.cells;                 // 127
-maze.links[maze.start];          // the cells the start is joined to
-maze.exit;                       // { cell, side }: the door in the outer wall
-```
-
-`gridOf(shape, w, h)` is a cell graph (`Grid`): each cell's `neighbours`, its `sides` (the wall across each) and `at(x, y)` for the cell at a point. A shape of your own is a function that makes one;
-`carveMaze(grid, algorithm, random)` then makes a perfect maze on it. `isPerfect` checks one.
-
-### The game as functions
-
-A line drawn through a maze is a game, and every move is a pure function that returns a new game, so a server, a page and a test play by the same rules (`newMazeGame`, `pressMaze`, `dragMaze`, `liftMaze`, `hintMaze`; for arrows `newArrowGame` and `tapArrow`; for mixed puzzles `buildMixed`). The calls, with an example, are in [docs/PLAYING.md](docs/PLAYING.md#the-game-as-functions).
-
-### On a server, in a page and in a framework
-
-A server that wants to trust a level takes a recipe and rebuilds the maze, with no page at all:
-
-```ts no-check
-import { buildMaze, parseRecipe, solutionOf } from "@johnmorrisdotca/meikyuu";
-
-const recipe = parseRecipe(codeFromTheBrowser);        // null when it is not a recipe
-if (recipe === null) throw new Error("not a maze this site makes");   // also null for a maze past MEIKYUU_MOST_CELLS
-const solution = solutionOf(buildMaze(recipe));        // the one way through, cell by cell
-```
-
-(A recipe names its own size, so `parseRecipe` refuses one that would lay out more than `MEIKYUU_MOST_CELLS` cells, or ask for more than `MEIKYUU_MOST_KEYS` keys, before anything is built. A server that wants a lower ceiling checks `layoutCells(recipe.shape, recipe.w, recipe.h)` itself.)
+### On a server, in a page and in a framework / サーバー、ページ、フレームワークで使う
 
 One tag, no bundler:
+
+タグ1つだけで、バンドラーはいりません。
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/meikyuu@3/dist/element-define.js"></script>
@@ -282,6 +242,8 @@ One tag, no bundler:
 ```
 
 With a bundler, `import "@johnmorrisdotca/meikyuu/element/define"` once, in code that runs in the browser, and `<meikyuu-board>` is a tag like any other. The tag draws itself in the page's own DOM, so the page's CSS reaches it. Its attributes are read again when they change, and it speaks through DOM events (`meikyuu-move`, `meikyuu-solve`, `meikyuu-key`, `meikyuu-unlock`, `meikyuu-bump`, `meikyuu-lose`) that carry a `detail`.
+
+バンドラーを使う場合は、ブラウザで実行するコードで `import "@johnmorrisdotca/meikyuu/element/define"` を一度読み込みます。すると `<meikyuu-board>` はほかのタグと同じように使えます。このタグはページ自体の DOM に描くので、ページの CSS が適用されます。属性は変わるたびに読み直され、`detail` を持つ DOM イベント（`meikyuu-move`、`meikyuu-solve`、`meikyuu-key`、`meikyuu-unlock`、`meikyuu-bump`、`meikyuu-lose`）で知らせます。
 
 ```jsx
 // React 19
@@ -326,32 +288,21 @@ defineProps({ level: Number });
 <meikyuu-board bind:this={board} level={level} board="wood"></meikyuu-board>
 ```
 
-Each way of using it is a file in [`examples/`](./examples), built, type-checked or run against the package as npm packs it (`pnpm test:usage`), and its guide holds the same text word for word: [script tag](./docs/guides/html-and-cdn.md), [iframe](./docs/guides/embed-in-an-iframe.md), [Vite and webpack](./docs/guides/bundlers.md), [React, Vue, Svelte and Angular](./docs/guides/frameworks.md), [TypeScript and Node](./docs/guides/typescript-and-node.md).
+The example files, Angular and server rendering are in [more-examples.md](docs/guides/more-examples.md).
 
-Angular (a standalone component with `CUSTOM_ELEMENTS_SCHEMA`), Next.js and other server-rendering frameworks (import the define entry from a client component, or call `mountMeikyuu` in an effect) are in [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md).
+例のファイル、Angular、サーバーレンダリングは次のガイドにあります：[日本語版](docs/guides/ja/more-examples.md)。
 
-The cookbook, with the output of each example, is under [Examples](#examples).
-
-## Examples
+## Examples / 使用例
 
 Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. The mazes are made and checked without a page, so most of these run under Node.
 
-### A page with nothing else
+実行できる TypeScript と JavaScript のコードはすべて、ビルドしたパッケージに対して型を確認し、`pnpm test:readme` で実行します。そのため `// →` の後ろは、コードが実際に出力する内容です。迷路はページなしで作って確認するので、ほとんどの例は Node で動きます。
 
-Save this as a file and open it: one script and one tag, and level 40, to draw through by touch or mouse:
-
-```html
-<!doctype html>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A maze</title>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/meikyuu@3/dist/element-define.js"></script>
-<meikyuu-board level="40" board="wood" tap></meikyuu-board>
-```
-
-### A level is a recipe
+### A level is a recipe / 問題はレシピです
 
 A level is a short string that rebuilds the same maze in every browser and every Node, for ever: never a drawing. `measureMaze` counts the passages and `solutionOf` finds the one way through:
+
+問題は、どのブラウザでも、どの Node でも、いつでも同じ迷路を作り直す短い文字列です。絵ではありません。`measureMaze` は通路を数え、`solutionOf` はただ1つの道を見つけます。
 
 ```ts
 import { buildMaze, measureMaze, solutionOf } from "@johnmorrisdotca/meikyuu";
@@ -364,9 +315,11 @@ console.log(maze.grid.cells, solutionOf(maze).length);       // → 20 12
 console.log(measureMaze(maze).effort);                       // → 24
 ```
 
-### Make a maze of your own
+### Make a maze of your own / 自分で迷路を作る
 
 The same generator runs over any cell graph. A hexagon of hexagons, made by Kruskal's algorithm, played from the middle out through a door in the outer wall:
+
+同じ生成器は、どんなマスのつながりにも使えます。これは六角マスでできた大きな六角形を、クラスカル法で作り、中心から外壁の出口まで遊ぶ例です。
 
 ```ts
 import { buildMaze, isPerfect } from "@johnmorrisdotca/meikyuu";
@@ -376,9 +329,11 @@ console.log(maze.grid.cells, isPerfect(maze.grid, maze.links));   // → 127 tru
 console.log(maze.exit);                                          // → { cell: 93, side: 3 }
 ```
 
-### Find a level
+### Find a level / 問題を探す
 
 Levels are found by what they are. The heart levels where keys are collected on the way, and the level that is 40th of the medium size:
+
+問題は、中身で探せます。途中で鍵を集めるハート形の問題や、中くらいの大きさの40番目の問題などです。
 
 ```ts
 import { findMazeLevels, levelOf, mazeLevelOfSize } from "@johnmorrisdotca/meikyuu/levels";
@@ -388,39 +343,23 @@ console.log(levelOf("maze", 40)?.code);                                   // →
 console.log(mazeLevelOfSize("medium", 40)?.number);                       // → 296
 ```
 
-### Play it as functions
+### Find levels by kind / 種類で問題を探す
 
-A line drawn through a maze is a game, and every move is a pure function that returns a new game, so a server, a page and a test play by the same rules. Draw the way from the start to the goal, cell by cell, and the game says it is solved:
+`@johnmorrisdotca/meikyuu/catalogue` tags every numbered level (not the 1.0.0 ones) by shape, way to play, size and difficulty, and searches them in English, Japanese or French. It loads all the level lists.
 
-```ts
-import { buildMaze, dragMaze, liftMaze, newMazeGame, pressMaze, solutionOf } from "@johnmorrisdotca/meikyuu";
-import { MEIKYUU_MAZE_LEVELS } from "@johnmorrisdotca/meikyuu/levels";
-
-const maze = buildMaze(MEIKYUU_MAZE_LEVELS[11].recipe);
-const way = solutionOf(maze);
-let game = pressMaze(newMazeGame(maze), way[0]);          // a finger down on the start begins a stroke
-for (const cell of way.slice(1)) game = dragMaze(game, cell);
-game = liftMaze(game);                                    // the stroke is over
-console.log(game.solved, game.path.length);               // → true 12
-```
-
-### Ask for a hint
-
-`hintMaze` says the next stretch of the right way, and, if the line has gone into a wrong branch, how far to draw back first:
+`@johnmorrisdotca/meikyuu/catalogue` は、番号付きのすべての問題（1.0.0の問題を除く）に形、遊び方、大きさ、難しさのタグを付け、日本語、英語、フランス語で探せるようにします。すべての問題の一覧を読み込みます。
 
 ```ts
-import { buildMaze, dragMaze, hintMaze, newMazeGame, pressMaze, solutionOf } from "@johnmorrisdotca/meikyuu";
-import { MEIKYUU_MAZE_LEVELS } from "@johnmorrisdotca/meikyuu/levels";
+import { findLevels } from "@johnmorrisdotca/meikyuu/catalogue";
 
-const maze = buildMaze(MEIKYUU_MAZE_LEVELS[11].recipe);
-const way = solutionOf(maze);
-const game = dragMaze(pressMaze(newMazeGame(maze), way[0]), way[1]);
-console.log(hintMaze(game).cells.length > 0);              // → true
+console.log(findLevels("circular maze").length, findLevels("縦長迷路").length);
 ```
 
-### Draw a maze as an image
+### Draw a maze as an image / 迷路を画像にする
 
 `drawMaze` returns SVG text, with one unit to a cell: put it in a page, a file or an image. The line, a hint and the solution are options:
+
+`drawMaze` は、1マスを1単位とする SVG の文字列を返します。ページ、ファイル、画像に使えます。線、ヒント、解答はオプションです。
 
 ```ts
 import { buildMaze, solutionOf } from "@johnmorrisdotca/meikyuu";
@@ -432,20 +371,11 @@ const svg = drawMaze(maze, { path: solutionOf(maze).slice(0, 5), board: "wood", 
 console.log(svg.startsWith("<svg"), svg.includes("mk-trail"));   // → true true
 ```
 
-### An arrow puzzle
-
-Tap an arrow and it slides off the board the way its head points, if nothing is in its way; if another arrow is, it bumps and costs a heart. There are 300 of them, each built backwards so that every one can be cleared:
-
-```ts
-import { MEIKYUU_ARROW_LEVELS } from "@johnmorrisdotca/meikyuu/levels";
-
-console.log(MEIKYUU_ARROW_LEVELS.length);                  // → 300
-console.log(MEIKYUU_ARROW_LEVELS[0].recipe.shape);         // → square
-```
-
-### Mount a board, and listen
+### Mount a board, and listen / 盤を設置してイベントを受け取る
 
 `mountMeikyuu` is the tag as a function call; it keeps the line, Undo, Restart, Hint and the zoom for you, and says what happens as events:
+
+`mountMeikyuu` はタグと同じことを関数の呼び出しで行います。線、もどす、やり直す、ヒント、拡大を管理し、起きたことをイベントで知らせます。
 
 ```ts no-run
 import { mountMeikyuu } from "@johnmorrisdotca/meikyuu/play";
@@ -457,216 +387,108 @@ board?.load({ kind: "arrows", level: 5 });        // another puzzle in the same 
 board?.hint();
 ```
 
-### A maze over a cube
+A page with nothing else, playing as functions, a hint, an arrow puzzle, a maze over a cube and your own colours are in [more-examples.md](docs/guides/more-examples.md).
 
-A perfect maze over the whole surface of a cube, a globe or a solid of triangles, turned by dragging (see [Mazes over a solid](#mazes-over-a-solid)):
+何もないページ、関数で遊ぶ、ヒント、矢印パズル、立方体の迷路、自分の色の例は次のガイドにあります：[日本語版](docs/guides/ja/more-examples.md)。
 
-```ts no-run
-import { mountSolid } from "@johnmorrisdotca/meikyuu/3d/play";
+## Levels and how difficulty is measured / 問題と難しさの測り方
 
-mountSolid(document.getElementById("here")!, { recipe: "cube:6:prim:48213", tap: true });
-```
+There are 1,024 maze levels and more. The ways to play, the shapes, how difficulty is measured, colossal, tall and solid mazes, stones and playing on a page are in [ways-and-levels.md](docs/guides/ways-and-levels.md).
 
-### A look of your own
+迷路の問題は1,024問以上あります。遊び方、形、難しさの測り方、超巨大、縦長、立体の迷路、石、ページで遊ぶ方法は次のガイドにあります：[日本語版](docs/guides/ja/ways-and-levels.md)。
 
-Every colour is a CSS variable on `.meikyuu`, and a board, a line colour and a wall width are options (the table is under [Theming](#theming)):
-
-```css
-.meikyuu { --mk-paper: #fbf8f1; --mk-trail: #2f7a4f; }
-```
-
-## The ways to play
-
-A way to play is a declared field of a level, never inferred from the shape: `enter-leave`, `to-goal`, `centre-out` or `keys` (`mode`). Beside the mazes there are two more kinds, each with its own list of levels (`MeikyuuKind`: `maze`, `arrows`, `mixed`): arrow puzzles, where you tap an arrow and it slides off the board, and mixed puzzles, where some arrows are locked until a labyrinth is solved. The four ways and the two kinds are described in [The ways to play](docs/WAYS_TO_PLAY.md).
-
-## The shapes
-
-A maze is made on a cell graph, so it can be made on anything: squares (`square`), hexagons (`hex`), triangles (`triangle`) and circles (`circle`) are graphs of their own, and `heart`, `leaf`, `star`, `ring`, `diamond`, `cross`, `moon`, `hexagon` and `pyramid` are one of those with a shape cut out. The seven algorithms (`MeikyuuAlgorithm`: `backtracker`, `hunt`, `growing`, `prim`, `kruskal`, `wilson` and `eller`) each make a perfect maze with a texture of its own. Both tables are in [The shapes and the algorithms](docs/SHAPES.md), and `docs/MAZES.md` has the research.
-
-## Levels and how difficulty is measured
-
-There are 1,024 maze levels, 300 arrow levels and 100 mixed levels, and 1,536 tall maze levels in a list of their own (below). The maze list is four sizes of 256, small, medium, large and huge, in that order; inside a size every level scores at least as much as the one before (the score below, which is what a site shows as dots). The arrow and mixed lists are one list each, ordered by their effort.
-A level is a recipe, such as `square:12x9:wilson:to-goal:48213` (shape, size, algorithm, way to play, seed) or `heart:25:prim:keys-3:7`, never a drawing. A recipe rebuilds
-the same maze every time, on every browser, because every choice a generator makes comes from a seeded integer stream (mulberry32) and none from the geometry.
-The lists are made on a desk by `scripts/meikyuu-levels.ts` and `scripts/meikyuu-tall.ts`, put in the order of their score by `scripts/meikyuu-rescore.ts`, and kept as data in `src/levels/`. `docs/LEVELS.md` has the tables: the levels of every size and third, how hard they are, how many more could be made, and what became of the 1.0.0 list.
-
-- **Small and quick first, huge and slow last.** Level 1 is a 15-cell maze; level 1,024 has 8,911 cells. 256 levels are small (under 150 cells), 256 medium (under 800), 256 large (under 4,000) and 256 huge. A size is sixteen pages of sixteen levels, and a third of it (86, 85 and 85 levels) is its easy, medium and hard.
-- **Mixed.** The shapes and the ways to play arrive as the small list goes on (squares first, then circles, hexagons, triangles, and the cut-out shapes one after another; in and out first, then the goal, the centre and keys), and every size has all of them.
-  Maze levels by shape: square 156, hex 90, circle 85, triangle 77, heart 74, leaf 74, hexagon 74, pyramid 73, diamond 72, star 67, cross 66, ring 65, moon 51; by way to play: `to-goal` 268, `centre-out` 262, `keys` 253, `enter-leave` 241.
-- **Difficulty is measured twice.** `measureMaze` counts the passages alone, in whole numbers (the cells on the way through, its forks, the wrong branches, the dead ends, the `river`, the detour for keys) and adds them to an `effort`, an estimate in cells drawn: the way, plus the wrong turns (a person at a fork goes the wrong way half the time and walks to the end of it and back), plus two for every fork, plus the keys. `ratingOf` puts it on a scale of 1 to 100 where doubling the effort adds the same each time.
-- **And scored** (`difficultyOf`, 0 to 100): effort is mostly size; the score adds what makes two mazes of one size easy or tricky (the forks, the forks where *the straight guess* is wrong, the cells it draws in vain, the longest wrong branch, the bends), then multiplies it by **how much of the map the answer covers** (`coverageOf`): an answer across the whole map keeps its score, one that stays in a corner counts for half. A maze the straight guess walks through is not a level (`isTooEasy`). `docs/LEVELS.md` has the choices and every level's score; [LEVELS-STANDARD.md](https://github.com/johnmorrisdotca/.github/blob/main/LEVELS-STANDARD.md) is the family's rule.
-- **Tested on every build**: every level rebuilds from its recipe, is a perfect maze of the cells the list says, measures the effort and the score the list says, is not too easy, and is solved by drawing its way with the game's own rules; and the scores never go down along a size.
-
-```ts no-check
-import { levelOf, findMazeLevels, MEIKYUU_ARROW_LEVELS } from "@johnmorrisdotca/meikyuu/levels";
-
-levelOf("maze", 40);                                   // { number, code, recipe, effort, rating, cells }
-findMazeLevels({ shape: "heart", mode: "keys" });      // the heart levels you collect keys in
-mazeLevelOfSize("medium", 40);                         // level 40 of the 256 medium mazes
-MEIKYUU_ARROW_LEVELS[0].recipe;                        // { shape: "square", w: 3, h: 4, longest: 2, seed: …, … }
-```
-
-## Colossal mazes
-
-Two more lists, in an entry of their own (`/levels/colossal`): 128 square mazes of about ten thousand cells and 128 tall ones, 64 across and 96 down, each a recipe that builds the same maze everywhere.
-
-The options, the numbers and every example are in [docs/MORE-MAZES.md](docs/MORE-MAZES.md#colossal-mazes).
-
-## Stones
-
-A marble (the `stones` option) laid beside the line on a passage the player has given up on, which the line cannot enter: a helper for the big mazes, never a pen, laid only within `reach` cells of the line.
-
-The options, the numbers and every example are in [docs/MORE-MAZES.md](docs/MORE-MAZES.md#stones).
-
-## Mazes over a solid
-
-A perfect maze over the whole surface of 18 solids (`/3d`, `/3d/play`, `/3d/levels`): the dice (d3, d4, d6, d8, d10, two d12, d16, d20, d24, d30) and the shapes (a globe, a box, a cross of cubes, a ring, a torus, a star and a heart), 5,760 levels, drawn on a canvas, turned by dragging away from the line, with the solid turning by itself to keep the end of the line in view.
-
-The options, the numbers and every example are in [docs/SOLID-MAZES.md](docs/SOLID-MAZES.md#mazes-over-a-solid).
-
-## Tall mazes, turning and touch
-
-1,536 portrait levels, two columns to three rows, that lie down by themselves on a wide screen without changing the maze or a line already drawn: a phone held upright leaves a box about two thirds as wide as it is tall, so the tall levels are 2:3, with some page always left beside the board to scroll by.
-
-The options, the numbers and every example are in [docs/MORE-MAZES.md](docs/MORE-MAZES.md#tall-mazes-turning-and-touch).
-
-## Drawing
+## Drawing / 描画
 
 The full reference and examples are in the linked guide. See [Drawing](./docs/drawing.md).
 
-## Playing it in a page
+詳しい説明と例は、リンク先のガイドにあります。[描画](./docs/drawing.md)をご覧ください。
 
-```ts no-run
-import { mountMeikyuu } from "@johnmorrisdotca/meikyuu/play";
+## Guides / ガイド
 
-const board = mountMeikyuu(document.getElementById("here")!, { kind: "maze", level: 40, tap: true, sound: false });
-board?.host.addEventListener("meikyuu-solve", (event) => console.log((event as CustomEvent).detail));
-board?.load({ kind: "arrows", level: 5 });   // another puzzle in the same box
-```
+| Guide / ガイド | What it covers / 内容 |
+| --- | --- |
+| [getting-started](docs/guides/getting-started.md) · [日本語](docs/guides/ja/getting-started.md) | Make and play a maze<br>迷路を作って遊ぶ |
+| [features](docs/guides/features.md) · [日本語](docs/guides/ja/features.md) | Each feature, one by one<br>機能を1つずつ説明 |
+| [functions](docs/guides/functions.md) · [日本語](docs/guides/ja/functions.md) | Entry points, the game as functions and the calls to learn first<br>エントリーポイント、関数で扱うゲーム、最初の呼び出し |
+| [more-examples](docs/guides/more-examples.md) · [日本語](docs/guides/ja/more-examples.md) | More examples: a hint, arrows, a solid and your own look<br>そのほかの例：ヒント、矢印、立体、見た目 |
+| [ways-and-levels](docs/guides/ways-and-levels.md) · [日本語](docs/guides/ja/ways-and-levels.md) | Ways to play, shapes, levels, difficulty and playing on a page<br>遊び方、形、問題、難しさ、ページで遊ぶ |
+| [making-levels](docs/guides/making-levels.md) · [日本語](docs/guides/ja/making-levels.md) | How the lists are made<br>問題の一覧の作り方 |
+| [levels](docs/guides/levels.md) · [日本語](docs/guides/ja/levels.md) | Choose and load levels<br>問題を選んで読み込む |
+| [recipes](docs/guides/recipes.md) · [日本語](docs/guides/ja/recipes.md) | Choose shapes, algorithms and modes<br>形、生成方法、遊び方を選ぶ |
+| [arrows-mixed](docs/guides/arrows-mixed.md) · [日本語](docs/guides/ja/arrows-mixed.md) | Arrow and mixed puzzles<br>矢印パズルとミックスパズル |
+| [geometry](docs/guides/geometry.md) · [日本語](docs/guides/ja/geometry.md) | Geometry<br>図形の仕組み |
+| [progress](docs/guides/progress.md) · [日本語](docs/guides/ja/progress.md) | Save progress<br>進み具合の保存 |
+| [html-and-cdn](docs/guides/html-and-cdn.md) · [日本語](docs/guides/ja/html-and-cdn.md) | A script tag from a CDN<br>CDN のスクリプトタグ |
+| [embed-in-an-iframe](docs/guides/embed-in-an-iframe.md) · [日本語](docs/guides/ja/embed-in-an-iframe.md) | The embed page in an iframe<br>iframe の埋め込みページ |
+| [embeds](docs/guides/embeds.md) · [日本語](docs/guides/ja/embeds.md) | The board element in a page<br>ページの盤の要素 |
+| [bundlers](docs/guides/bundlers.md) · [日本語](docs/guides/ja/bundlers.md) | Vite and webpack<br>Vite と webpack |
+| [frameworks](docs/guides/frameworks.md) · [日本語](docs/guides/ja/frameworks.md) | React, Vue, Svelte and Angular<br>React、Vue、Svelte、Angular |
+| [typescript-and-node](docs/guides/typescript-and-node.md) · [日本語](docs/guides/ja/typescript-and-node.md) | TypeScript and Node<br>TypeScript と Node |
+| [reference](docs/guides/reference.md) · [日本語](docs/guides/ja/reference.md) | Colour properties and limits<br>色のプロパティと制限 |
+| [support](docs/guides/support.md) · [日本語](docs/guides/ja/support.md) | Accessibility, browsers, languages and the roadmap<br>アクセシビリティ、ブラウザ、言語、予定 |
+| [development](docs/guides/development.md) · [日本語](docs/guides/ja/development.md) | Build, test and pictures<br>ビルド、テスト、画像 |
+| [architecture](docs/guides/architecture.md) · [日本語](docs/guides/ja/architecture.md) | Architecture<br>構成 |
+| [troubleshooting](docs/guides/troubleshooting.md) · [日本語](docs/guides/ja/troubleshooting.md) | Troubleshooting<br>困ったとき |
+| [upgrading](docs/guides/upgrading.md) · [日本語](docs/guides/ja/upgrading.md) | Upgrading<br>バージョンの移行 |
 
-A board is drawn with a finger or the mouse (a wall stops the line and drawing back shortens it), zoomed with a pinch or the wheel, helped with Hint, taken back with Undo, its solved message put away with a tap, its close button or Escape, and it says what happens with the events `meikyuu-move`, `meikyuu-solve`, `meikyuu-key`, `meikyuu-unlock`, `meikyuu-bump`, `meikyuu-lose` and `meikyuu-stones`. The tag is `<meikyuu-board>`, with the options as attributes (`kind` and `level`, or `recipe`; `board`, `trail`, `tap`, `hints`, `sound`, `controls`, `zoom`, `lang`, `ratio`, `orientation`, `gutter`). The behaviour of each, every option, the handle's methods and the element's attributes are in [docs/PLAYING.md](docs/PLAYING.md#playing-it-in-a-page).
-
-## API
+## API / API リファレンス
 
 The [documentation](https://johnmorrisdotca.github.io/meikyuu/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/meikyuu/api.html) retains export anchors.
+
+[ドキュメント](https://johnmorrisdotca.github.io/meikyuu/docs/)には、英語と日本語が対になったガイド、サイト内検索、確認済みの例があります。[API の索引](https://johnmorrisdotca.github.io/meikyuu/api.html)は、エクスポートのアンカーを残しています。
 
 Every export of every entry point, with its signature and its doc comment, is in the
 [API reference](https://johnmorrisdotca.github.io/meikyuu/api.html), made from the source when the site is built so it cannot fall behind the code.
 
-### The calls to learn first
+すべてのエントリーポイントの全エクスポートは、シグネチャとドキュメントコメント付きで [API リファレンス](https://johnmorrisdotca.github.io/meikyuu/api.html)にあります。サイトをビルドするときにソースから作るので、コードより古くなることはありません。
 
-| Call | What it does |
-| --- | --- |
-| `buildMaze(recipe)` | The same maze in every browser and every Node, from a recipe |
-| `solutionOf(maze)`, `measureMaze(maze)`, `isPerfect(maze)` | The one way through, how hard the maze is, whether it is perfect |
-| `newMazeGame(maze)`, `pressMaze`, `dragMaze`, `liftMaze`, `undoMaze`, `hintMaze` | A line drawn through a maze, as pure functions |
-| `levelOf(kind, number)`, `findMazeLevels(query)` | The numbered lists of levels, and finding one |
-| `drawMaze(maze, options?)`, `drawArrows(board, options?)` | A maze or an arrow board as SVG text |
-| `mountMeikyuu(element, options?)` and `<meikyuu-board>` | A board played in an element, or in one tag |
+The calls to learn first are in [functions.md](docs/guides/functions.md#the-calls-to-learn-first).
 
-## Making levels
+最初に覚える呼び出しは次のガイドにあります：[日本語版](docs/guides/ja/functions.md#最初に覚える呼び出し)。
 
-`pnpm levels` runs `scripts/meikyuu-levels.ts`, which writes `src/levels/mazes.data.ts` (about a minute and a half); `node scripts/meikyuu-tall.ts` writes `tall.data.ts` (about a minute); `node --experimental-strip-types scripts/meikyuu-colossal.ts` writes `colossal.data.ts` (about six minutes); `node scripts/meikyuu-arrows.ts` writes `arrows.data.ts` and `mixed.data.ts` (about a minute).
-All are seeded, so the same run writes the same files. `pnpm levels:rescore` (`scripts/meikyuu-rescore.ts`) runs last: it scores every level again and puts each list in the order of its score. A size kept the places of the 1.0.0 list until 3.0.0 (`scripts/meikyuu-levels.ts`); the tall sizes are ramps of 256 steps (`scripts/levels-list.ts`). `node scripts/levels-facts.ts [--capacity]`, `levels-trees.ts`, `phone-fit.mjs` and `levels-charts.mjs` print and draw the tables and pictures of `docs/LEVELS.md`.
-A level once published keeps its number: a published list is only ever added to at the end, never rewritten, **except by a release that says so**: 2.0.0 gave 117 places a new maze and cut 40 off the end, and 3.0.0 put every list in the order of its new score (CHANGELOG.md); `@johnmorrisdotca/meikyuu/levels/legacy` says where each 1.0.0 level is now.
+## Theming / 見た目の変更
 
-## Theming
+Every colour property, with its light and dark values, is in [reference.md](docs/guides/reference.md#theming).
 
-Nothing here is branded. The drawing and the playable board are coloured by custom properties, and a page sets only the ones it wants different. The default board, `paper`, follows the device's light or dark setting; `data-theme="light"` or `"dark"` on `<html>` forces one. A named board other than paper (`wood`, `green`, `blue`, `red`, `black`) writes its own paper, wall, frame and dots on the drawing, so to set those yourself keep the board `paper`; the line's colour (`trail`) is chosen by name (`green`, `blue`, `red`, `violet`, `orange`) or as any CSS colour, on any board.
+色のプロパティと、ライトとダークの値の一覧は次のガイドにあります：[日本語版](docs/guides/ja/reference.md#見た目の変更)。
 
-**The drawing** (`drawMaze`, `drawArrows`), custom properties on `.meikyuu`. The dark values apply to the `paper` board:
+## Limits / 制限
 
-| Property | What it colours | Light | Dark |
-| --- | --- | --- | --- |
-| `--mk-paper` | the paper | `#fbf8f1` | `#262a27` |
-| `--mk-wall` | the walls (and the outline of the goal and the keys) | `#1f2320` | `#ece8dc` |
-| `--mk-frame` | the frame round the shape | `#a98954` | `#6b5632` |
-| `--mk-trail` | the line the player draws | `#2e8b57` | `#6fcf97` |
-| `--mk-start` | the start, and an entrance door | `#2f7a4f` | `#6fcf97` |
-| `--mk-goal` | the goal, an exit door, the solution when it is shown, and a solved line | `#e0b43b` | the same |
-| `--mk-key` | a key | `#e0b43b` | the same |
-| `--mk-hint` | the stretch a hint lights | `#f2a900` | the same |
-| `--mk-bad` | a hint to draw back, and the arrows in a bump | `#b5452c` | the same |
-| `--mk-stone` | a stone (a marble laid beside the line) | `#4b5d8f` | `#b3c0ea` |
-| `--mk-stone-edge` | the rim of a stone | `#161c33` | `#0e1220` |
-| `--mk-dot` | the faint dots of an arrow board | `rgba(0,0,0,.14)` | `rgba(255,255,255,.14)` |
-| `--mk-ink` | set for a page that draws its own text over the board; no part of the drawing reads it yet | `#1f2320` | `#ece8dc` |
+Sizes, recipes, keys, stones and zoom each have a limit, listed in [reference.md](docs/guides/reference.md#limits).
 
-**The playable board** (`mountMeikyuu` and `<meikyuu-board>`) wears the drawing's properties, and eight of its own on `.meikyuu-play`:
+大きさ、レシピ、鍵、石、拡大の制限は次のガイドにあります：[日本語版](docs/guides/ja/reference.md#制限)。
 
-| Property | What it colours | Light | Dark |
-| --- | --- | --- | --- |
-| `--mkp-ink` | text, the focus ring, and a selected tab | `#1f2320` | `#ece8dc` |
-| `--mkp-muted` | the words under the board | `#666a63` | `#a09d93` |
-| `--mkp-rule` | borders | `#ddd6c6` | `#3a3d38` |
-| `--mkp-surface` | the buttons | `#fbf8f1` | `#1d201e` |
-| `--mkp-accent` | the hearts, and a warning in the words under the board | `#b5452c` | `#ff8a6b` |
-| `--mkp-good` | the progress line once solved | `#2f7a4f` | `#6fcf97` |
-| `--mkp-gutter` | the page left beside the box, each side (`gutter` sets it) | `24px` | the same |
-| `--mkp-reserve` | what the window holds besides the box (`reserve` sets it) | `200px` | the same |
+## Accessibility / アクセシビリティ
 
-```css
-.meikyuu { --mk-goal: #d94f70; --mk-hint: #3b82f6; }
-.meikyuu-play { --mkp-accent: #8a1c1c; }
-```
+The keyboard plays it and a screen reader hears it. The details, and what falls short, are in [support.md](docs/guides/support.md#accessibility).
 
-The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, [`demo/family.css`](./demo/family.css), which is the same file byte for byte in every sibling's demo, and a test holds it to its hash. With reduced motion asked for, nothing in the board moves.
+キーボードで遊べ、スクリーンリーダーにも伝わります。詳しい内容と足りないところは次のガイドにあります：[日本語版](docs/guides/ja/support.md#アクセシビリティ)。
 
-## Limits
+## Browser support / 対応ブラウザ
 
-All of these are held by tests, and the ones with a name are exported.
+The board needs a browser with custom elements and Pointer Events, and the rules run in Node 22 or later. The browsers tested are in [support.md](docs/guides/support.md#browser-support).
 
-| Limit | Value | Where |
-| --- | --- | --- |
-| Levels | 1,024 maze levels, 300 arrow levels, 100 mixed | `MEIKYUU_MAZE_LEVELS`, `MEIKYUU_ARROW_LEVELS`, `MEIKYUU_MIXED_LEVELS` |
-| Tall levels | 1,536, six sizes of 256 (6 to 20 cells across, 2:3) | `MEIKYUU_TALL_LEVELS`, `MEIKYUU_TALL_SIZES` |
-| Colossal levels | 256, two lists of 128: square (9,500 to 12,000 cells) and tall (64 across, 96 down, 2:3) | `MEIKYUU_COLOSSAL_LEVELS`, `MEIKYUU_COLOSSAL_TALL_LEVELS` |
-| Solid levels | 5,760, 64 for each of five sizes of 18 solids (60 to 4,860 cells); a recipe at most 10,000 cells | `MEIKYUU_SOLID_LEVELS`, `MEIKYUU_MOST_SOLID_CELLS` |
-| Stones | beside the line within 1 or 2 cells (default 2); a few by default (3 and one more for every hundred cells across), or no limit | `stoneLimitFor`, `MEIKYUU_STONE_REACH_MOST` |
-| The biggest maze in the lists | 8,923 cells (level 943); the smallest is 15 (level 1) | `levelOf("maze", n).cells` |
-| A maze's size words | small under 150 cells, medium under 800, large under 4,000, huge beyond | `sizeOf`, `MEIKYUU_SIZES` |
-| A recipe's size | at least 2 a side, and at most 40,000 cells laid out (counting, for a shape cut out of a square, the whole square): a little over twice the biggest level's 19,321; `parseRecipe` refuses more | `MEIKYUU_MOST_CELLS`, `layoutCells` |
-| Keys in a recipe | 10, twice the most any level uses | `MEIKYUU_MOST_KEYS` |
-| An arrow board's size | at most 4,000 cells: a little over twice the biggest level's 1,849 | `MEIKYUU_MOST_ARROW_CELLS`, `parseArrowRecipe` |
-| Shapes, ways to play, algorithms | 13 shapes, 4 ways to play, 7 algorithms (Eller's: square mazes only) | `MEIKYUU_SHAPES`, `MEIKYUU_MODES`, `MEIKYUU_ALGORITHMS` |
-| Arrow boards | 8 pictures | `ARROW_SHAPES` |
-| Hearts in an arrow puzzle | 3 | `ARROW_HEARTS` |
-| Effort, the measure of difficulty | from 9 to 5,400, rated 1 to 100 | `EFFORT_LEAST`, `EFFORT_MOST`, `ratingOf` |
-| Score, how hard a maze is to play | 0 to 100; a level is at least `MEIKYUU_LEAST` | `difficultyOf`, `isTooEasy` |
-| The page beside the board | at least 24 px each side, widened to 72 px by Zoom out | `MEIKYUU_GUTTER`, `MEIKYUU_GUTTER_MAX` |
-| How far a board zooms in | until a cell is 72 pixels wide, and out to the whole maze fitted | `MOST_CELL_PIXELS`, `scaleLimits` |
+盤はカスタム要素と Pointer Events に対応したブラウザで動き、ルールは Node 22 以降で動きます。確認しているブラウザは次のガイドにあります：[日本語版](docs/guides/ja/support.md#対応ブラウザ)。
 
-A maze of thousands of cells is cut into tiles on the page so that only the walls on screen are drawn: a big maze stays smooth on a phone.
+## Languages / 言語
 
-## Accessibility
+The board speaks English, Japanese and French. To fix a word, use the [translation issue template](https://github.com/johnmorrisdotca/meikyuu/issues/new?template=fix-a-translation.md). How the language is chosen is in [support.md](docs/guides/support.md#languages).
 
-A keyboard plays it (the arrow keys step the line, Enter or Space begins it), the board and its messages are spoken to a screen reader, buttons are at least 44 pixels, nothing depends on colour alone, and nothing moves under a request for reduced motion. Drawing a line is a pointing task, so a screen reader hears that a maze is there and how far the line has got, and not its shape. Each point, and what is known to fall short, is in [Accessibility](docs/ACCESSIBILITY.md).
+盤は英語、日本語、フランス語に対応しています。言葉を直すには[翻訳の issue テンプレート](https://github.com/johnmorrisdotca/meikyuu/issues/new?template=fix-a-translation.md)を使ってください。言語の選び方は次のガイドにあります：[日本語版](docs/guides/ja/support.md#言語)。
 
+## Roadmap / 今後の予定
 
-## Browser support
+What is done and what could come next is in [support.md](docs/guides/support.md#roadmap).
 
-Any browser with ES2020 modules, custom elements, Pointer Events, `ResizeObserver` and CSS `aspect-ratio`: Chrome and Edge 88, Safari 15, Firefox 89, all from 2021 on. The sounds need the Web Audio API and are off unless asked for. The element draws in the page's own DOM, with no shadow DOM. The demo is played in a real Chromium at a phone's width (with touch) and a desk's, and in WebKit, Safari's engine, at a phone's width, including pinch, wheel and drag; Firefox is not in that run. The package itself (the rules, the making and the levels) needs no DOM: it runs in Node 22 or later (CI tests 22 and 24). Deno and Bun are not tested.
+できていることと、次に作るかもしれないものは次のガイドにあります：[日本語版](docs/guides/ja/support.md#今後の予定)。
 
-## Languages
+## Architecture / 構成
 
-English, Japanese and French, chosen by the `language` option, the host's `lang` or the page's, and followed when the page's `lang` changes. The demo has a chooser of its own for English and Japanese and takes the browser's language on a first visit; its builder and embed page also offer French. The board's words and the names of the shapes, solids and ways to play (`MEIKYUU_STRINGS`) are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), with an [issue template](https://github.com/johnmorrisdotca/meikyuu/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own.
+The [architecture guide](docs/guides/architecture.md) explains the cell graph, recipes, immutable game state, views and measured difficulty. The [complete source tree](docs/ARCHITECTURE.md) remains checked against the files.
 
-## Roadmap
+マスのつながり、レシピ、変更しないゲームの状態、表示、測った難しさについては、[構成ガイド](docs/guides/ja/architecture.md)で説明しています。[ソースの全体の一覧](docs/ARCHITECTURE.md)は、引き続きファイルと照らし合わせて確認しています。
 
-1.0.0 is complete for all three kinds, as far as it goes. What is **done**: the mazes (every shape and way to play, the seven algorithms, the measure, the 1,024 levels in four sizes and the 1,536 tall ones, drawing,
-playing, zoom, pan, the element); the **arrow puzzles** (eight pictures, 300 levels, drawing, playing with hearts, hint, undo and an animation); and the **mixed puzzles** (100 levels, locked arrows, a labyrinth with its button, two tabs).
-What is **not**, and could come next:
-
-- The arrow and mixed lists are smaller than the maze list (300 and 100 levels, against 1,024), and the arrows' top levels are about as hard as each other.
-- A mixed puzzle has one unlock button that frees every locked arrow; a puzzle with several buttons for several groups of locks is not made.
-- No sound recordings: the sounds are tones made in the browser.
-- Mazes with loops (braids) and weaves are not made, and neither is a maze whose layers turn like a Rubik's cube: the solids' mazes are over a surface that stays as it is.
-
-## Architecture
-
-The cell graph, recipes, immutable game state, views and measured difficulty are explained in the [architecture guide](docs/guides/architecture.md), which preserves this overview. The [complete source tree](docs/ARCHITECTURE.md) remains checked against the files.
-
-## The name
+## The name / 名前
 
 *Meikyuu* (迷宮, 「めいきゅう」) is Japanese for a labyrinth. It is written with 迷, which
 [Wiktionary](https://en.wiktionary.org/wiki/%E8%BF%B7) glosses as to get lost, to be bewildered, and 宮, a
@@ -676,18 +498,24 @@ sense, as in 迷宮入り, a case that goes unsolved. It is also the word Japane
 goes down into: the Japanese Wikipedia's article on [ダンジョン](https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3) (the dungeon of a game) says that in
 Japanese it is often called 地下迷宮, an underground labyrinth, or simply 迷宮. The everyday word for a maze to draw a line through, on paper, is 迷路 (*meiro*); 迷宮 is the one for a labyrinth you can be lost in. (The sources were read on 2026-10-01.)
 
-## Where it comes from, and where it is used
+*迷宮*（Meikyuu、「めいきゅう」）は日本語でラビリンスのことです。「迷」の字は、[Wiktionary](https://en.wiktionary.org/wiki/%E8%BF%B7) では道に迷う、戸惑うという意味で、「宮」は[宮殿や神社](https://en.wiktionary.org/wiki/%E5%AE%AE)です。つまり、人を迷わせる宮殿です。Wiktionary の[迷宮](https://en.wiktionary.org/wiki/%E8%BF%B7%E5%AE%AE)の項は「maze, labyrinth」とし、「迷宮入り」（事件が解決しないこと）のようなたとえの意味にも触れています。日本のゲームでは、プレイヤーが下りていく場所を指す言葉でもあります。日本語版 Wikipedia の[ダンジョン](https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3)の記事は、日本語では地下迷宮、または単に迷宮とよく呼ぶと書いています。紙に線を引いて解く迷路を指す日常の言葉は*迷路*（meiro）で、迷宮は中で迷い込むようなラビリンスを指す言葉です。（出典は2026年10月1日に読みました。）
+
+## Where it comes from, and where it is used / 由来と使用先
 
 Meikyuu is a package of the family that [itsutsu.com](https://itsutsu.com)'s games are built from. The maze algorithms are the standard ones in the literature, written here from their descriptions: Jamis Buck's
 [recap of maze algorithms](https://weblog.jamisbuck.org/2011/2/7/maze-generation-algorithm-recap) and his book [*Mazes for Programmers*](https://pragprog.com/titles/jbmaze/mazes-for-programmers/), and Walter Pullen's
 [Think Labyrinth](https://www.astrolog.org/labyrnth/algrithm.htm) for the vocabulary of textures. Only prose was read, never anyone's code, and `docs/MAZES.md` links all of it. The arrow puzzles are a genre of
 tapping puzzle; this package's rules and its way of making them backwards are its own.
 
-### Used by
+Meikyuu は、[itsutsu.com](https://itsutsu.com) のゲームの土台になっているパッケージファミリーの1つです。迷路の生成方法は文献にある標準的なもので、説明を読んで、このパッケージ用に書いたものです。Jamis Buck の[迷路アルゴリズムのまとめ](https://weblog.jamisbuck.org/2011/2/7/maze-generation-algorithm-recap)と著書 [*Mazes for Programmers*](https://pragprog.com/titles/jbmaze/mazes-for-programmers/)、質感の用語は Walter Pullen の [Think Labyrinth](https://www.astrolog.org/labyrnth/algrithm.htm) です。読んだのは文章だけで、他人のコードは読んでいません。`docs/MAZES.md` にすべてのリンクがあります。矢印パズルはタップするパズルの一種で、このパッケージのルールと後ろ向きに作る方法は独自のものです。
+
+### Used by / 使っているサイト
 
 Nobody is listed yet. Using Meikyuu in something? Open an *Add my project* issue and we will add you.
 
-### The family
+まだ載っているサイトはありません。Meikyuu を何かに使っていますか？ *Add my project* の issue を開いていただければ、ここに追加します。
+
+### The family / ファミリー
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Meikyuu is one of forty-one packages, each made for the same site, each at
@@ -765,37 +593,34 @@ Meikyuu is one of forty-one packages, each made for the same site, each at
 **This package is Meikyuu.** The demos of all forty-one share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
-```sh
-pnpm install --frozen-lockfile
-pnpm lint           # check lint and formatting with the shared Biome configuration
-pnpm test:coverage  # run Vitest with V8 and enforce the coverage floors
-pnpm check          # lint, types, coverage, build, tarball and source-size checks
-pnpm test:package   # build, pack, install and import the package as a user would
-MEIKYUU_TEST_PORT=8776 pnpm test:demo  # Playwright demo tests, screenshots and axe
-pnpm site           # build the demo into site/, as the Pages workflow publishes it
-pnpm levels         # remake the maze list (about a minute and a half)
-```
+`pnpm check` is the gate. It, the other commands and the screenshot baselines are in [development.md](docs/guides/development.md).
 
-The coverage floors in `vitest.config.ts` may only rise. Install the browsers locally with `pnpm exec playwright install chromium webkit`. The screenshot baselines use desktop Chromium in `mcr.microsoft.com/playwright:v1.63.0-noble` on Linux ARM64, the same image CI uses. To refresh the baselines in that image, run `MEIKYUU_TEST_PORT=8776 pnpm test:demo e2e/main-pages.demo.mjs --project=chromium-desk --grep screenshot --update-snapshots`.
+確認には `pnpm check` を使います。このコマンドと、そのほかのコマンド、基準画像については次のガイドにあります：[日本語版](docs/guides/ja/development.md)。
 
-`pnpm check` は Biome、型チェック、Vitest のカバレッジ下限、ビルド、配布用パッケージ、ソースのサイズを確認します。カバレッジ下限は引き上げる場合だけ変更します。`pnpm test:demo` では Playwright の画像比較と axe によるアクセシビリティ検査を実行します。比較画像を更新するときは、CI と同じ Linux ARM64 の Playwright イメージを使います。
+## Contributing / 開発への参加
 
-Two more commands belong to the pictures: `pnpm test:readme` type-checks and runs every TypeScript and JavaScript example in this README, and `pnpm screenshots:readme` retakes the README's pictures into `docs/images` (it builds the demo first); `pnpm pictures:levels` retakes the tall mazes' pictures that `docs/LEVELS.md` shows. The pictures are taken on the maintainer's Mac and are retaken only when the look changes; the README's are in `docs/images` and are not in the package that npm installs.
+See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development--開発).
 
-## Contributing
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development).
+[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。コマンドは[開発](#development--開発)にあります。
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A recipe that makes the builder run for long or use a great deal of memory, or markup that gets out of the drawing, is for the [security policy](./SECURITY.md), not a public issue.
 
-## Changes
+[行動規範](./CODE_OF_CONDUCT.md)に従ってください。作成に長い時間や大量のメモリを使わせるレシピや、描画の外に出るマークアップは、公開の issue ではなく[セキュリティポリシー](./SECURITY.md)に従って報告してください。
+
+## Changes / 変更
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 3.4.0, adds French to the board's words; 3.3.0 made the wheel zoom and added an embed panel and tested usage examples.
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
-## Licence
+The latest release, 3.5.0, adds tags to the levels, searched through the new `catalogue` entry, and puts this README in two languages; 3.4.0 added French to the board's words.
+
+最新のリリース 3.5.0 では、問題にタグを付けて新しい `catalogue` エントリーで探せるようにし、この README を英語と日本語にしました。3.4.0 では盤の言葉にフランス語が加わりました。
+
+## Licence / ライセンス
 
 MIT, © John Morris. The levels are part of the package and under the same licence.
+
+MIT ライセンスです。© John Morris。問題はパッケージの一部で、同じライセンスです。
