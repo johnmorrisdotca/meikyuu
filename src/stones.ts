@@ -8,7 +8,7 @@ import { lineToSteps, stepsToLine } from "./steps.ts";
  * helper of the player's own and never part of the maze: it is not in the recipe, not in the answer and not in any check, and the
  * maze is solved by exactly the line it was before.
  *
- * It is not a pen. John, who asked for it: "I didn't want people to start painting the map and just placing anywhere... it has to be a
+ * It is not a pen. The owner, who asked for it: "I didn't want people to start painting the map and just placing anywhere... it has to be a
  * carefully placed item that you must lay adjacent to your existing path." So a stone may be laid only
  *
  * - on a cell the line is not on, and that is not the start or the goal (so the way is never shut at either end),

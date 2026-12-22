@@ -86,7 +86,7 @@ The straight guess is what a person does with no plan: at every fork take the pa
 
 ### How much of the map the answer covers (3.0.0)
 
-The six terms count what a person meets on the way. None of them can tell a long answer across the whole map from one of the same length in a corner and one arm, and the second is the easier to play (John, 2026-10-06: a Huge cross whose answer was 134 cells of 4,736, in the middle and one arm, read four dots of five). So the score is multiplied by a factor from 0.5 to 1 (`coverageOf`, `src/coverage.ts`):
+The six terms count what a person meets on the way. None of them can tell a long answer across the whole map from one of the same length in a corner and one arm, and the second is the easier to play (the owner, 2026-10-06: a Huge cross whose answer was 134 cells of 4,736, in the middle and one arm, read four dots of five). So the score is multiplied by a factor from 0.5 to 1 (`coverageOf`, `src/coverage.ts`):
 
 ```text
 score  = base * (0.5 + 0.5 * cover)          base is the six terms' weighted sum, as before

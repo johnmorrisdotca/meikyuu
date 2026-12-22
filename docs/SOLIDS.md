@@ -111,7 +111,7 @@ A cell is a finger wide (about 24 pixels) at a zoom of four on a colossal solid,
 
 ## What was not done
 
-- **Layer turns, as a Rubik's cube turns.** John asked for a maze over a surface the player turns to see round, and then said he was not asking for the twisting kind. A maze whose layers turn is a separate ticket.
+- **Layer turns, as a Rubik's cube turns.** the owner asked for a maze over a surface the player turns to see round, and then said he was not asking for the twisting kind. A maze whose layers turn is a separate ticket.
 - **A sixth size.** About four and a half thousand cells is the most that is offered: a cell is a finger wide only at a zoom of four, and the whole solid is not seen at once.
 - **A d14, a d2, a d100.** A d14 is a heptagonal trapezohedron, made the way the d10 is; a d2 is a coin, a flat cylinder, and a d100 is a d10. None is a solid here that a person would meet as one more die on the table; they can be added as the others were.
 - **Keys and doors.** A maze over a solid has none: a surface has no outer wall, and the start and the goal are the whole of the puzzle.
