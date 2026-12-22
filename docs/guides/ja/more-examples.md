@@ -9,7 +9,7 @@ description: "何もないページ、関数のゲーム、ヒント、矢印、
 
 Angular（`CUSTOM_ELEMENTS_SCHEMA` を使うスタンドアロンコンポーネント）、Next.js などのサーバーでレンダリングするフレームワーク（define エントリーはクライアントコンポーネントから読み込むか、エフェクトの中で `mountMeikyuu` を呼びます）は [docs/FRAMEWORKS.md](../../FRAMEWORKS.md) にあります。
 
-それぞれの例の出力付きの作例は、[使用例](more-examples.md)にあります。
+例とその出力は、README の[使用例](../../../README.md#examples--使用例)にまとめています。
 
 ## 何もないページ
 

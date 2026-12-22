@@ -9,7 +9,7 @@ Each way of using it is a file in [`examples/`](../../examples), built, type-che
 
 Angular (a standalone component with `CUSTOM_ELEMENTS_SCHEMA`), Next.js and other server-rendering frameworks (import the define entry from a client component, or call `mountMeikyuu` in an effect) are in [docs/FRAMEWORKS.md](../FRAMEWORKS.md).
 
-The cookbook, with the output of each example, is under [Examples](more-examples.md).
+The cookbook, with the output of each example, is under [Examples](../../README.md#examples--使用例).
 
 ## A page with nothing else
 

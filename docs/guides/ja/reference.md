@@ -18,7 +18,7 @@ description: "色のプロパティとライト、ダークの値、そして制
 | `--mk-frame` | 形を囲む枠 | `#a98954` | `#6b5632` |
 | `--mk-trail` | プレイヤーが引く線 | `#2e8b57` | `#6fcf97` |
 | `--mk-start` | スタートと、入口の扉 | `#2f7a4f` | `#6fcf97` |
-| `--mk-goal` | ゴール、出口の扉、表示した解答、解けた線 | `#e0b43b` | the same |
+| `--mk-goal` | ゴール、出口の扉、表示した解答、解けた線 | `#e0b43b` | 同じ |
 | `--mk-key` | 鍵 | `#e0b43b` | 同じ |
 | `--mk-hint` | ヒントで光る区間 | `#f2a900` | 同じ |
 | `--mk-bad` | 戻るように促すヒントと、ぶつかった矢 | `#b5452c` | 同じ |
@@ -57,11 +57,11 @@ description: "色のプロパティとライト、ダークの値、そして制
 | 縦長の問題 | 1,536。256問ずつの6つの大きさ（横6から20マス、2:3） | `MEIKYUU_TALL_LEVELS`, `MEIKYUU_TALL_SIZES` |
 | 超巨大な問題 | 256。128問ずつの2つの一覧：正方形（9,500から12,000マス）と縦長（横64、縦96、2:3） | `MEIKYUU_COLOSSAL_LEVELS`, `MEIKYUU_COLOSSAL_TALL_LEVELS` |
 | 立体の問題 | 5,760。18種類の立体に、5つの大きさで64問ずつ（60から4,860マス）。レシピは最大10,000マス | `MEIKYUU_SOLID_LEVELS`, `MEIKYUU_MOST_SOLID_CELLS` |
-| 石 | 線から1か2マス以内（初期値2）。初期の数は少なめ（3と、横100マスごとに1つ追加）か、無制限 | `stoneLimitFor`, `MEIKYUU_STONE_REACH_MOST` |
+| 石 | 線から1か2マス以内（初期値2）。初期の数は少なめ（3個と、横100マスごとに1個追加）か、無制限 | `stoneLimitFor`, `MEIKYUU_STONE_REACH_MOST` |
 | 一覧で一番大きい迷路 | 8,923マス（問題943）。一番小さいのは15マス（問題1） | `levelOf("maze", n).cells` |
 | 迷路の大きさの呼び方 | 小は150マス未満、中は800未満、大は4,000未満、特大はそれ以上 | `sizeOf`, `MEIKYUU_SIZES` |
 | レシピの大きさ | 1辺2以上で、並べるのは最大40,000マス（正方形から切り抜いた形は正方形全体を数えます）。一番大きい問題の19,321の2倍強。`parseRecipe` はそれより多いものを拒否します | `MEIKYUU_MOST_CELLS`, `layoutCells` |
-| レシピの鍵 | 10。どの問題が使う数の2倍 | `MEIKYUU_MOST_KEYS` |
+| レシピの鍵 | 10。1つの問題で使う鍵の最大数の2倍 | `MEIKYUU_MOST_KEYS` |
 | 矢印の盤の大きさ | 最大4,000マス。一番大きい問題の1,849の2倍強 | `MEIKYUU_MOST_ARROW_CELLS`, `parseArrowRecipe` |
 | 形、遊び方、生成方法 | 13の形、4つの遊び方、7つの生成方法（Eller は正方形の迷路だけ） | `MEIKYUU_SHAPES`, `MEIKYUU_MODES`, `MEIKYUU_ALGORITHMS` |
 | 矢印の盤 | 8種類の絵 | `ARROW_SHAPES` |

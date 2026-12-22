@@ -77,7 +77,7 @@ And in a page, a level to play, by touch and mouse, with nothing else to set up:
 
 - **Game and puzzle sites** that want a maze game with the rules already right: levels everybody plays alike,
   in order of difficulty, a line a finger can draw, zoom for the big ones, and its words in English, Japanese and French.
-  **ゲームやパズルのサイト**：ルールが最初から正しく作られた迷路ゲームがほしい場合に向いています。誰もが同じ問題を難しい順ではなくやさしい順に遊べ、指で線を引け、大きな問題は拡大でき、言葉は英語、日本語、フランス語です。
+  **ゲームやパズルのサイト**：ルールが最初から正しく作られた迷路ゲームがほしい場合に向いています。誰もが同じ問題をやさしい順に遊べ、指で線を引け、大きな問題は拡大でき、言葉は英語、日本語、フランス語です。
 - **Anyone making mazes**, who wants one generator that runs over any cell graph, seven algorithms to choose a texture from,
   shapes cut out of a grid, and a measure of how hard what came out is.
   **迷路を作る人**：どんなマスのつながりにも使える1つの生成器、質感を選べる7つの生成方法、格子から切り抜いた形、できた迷路の難しさを測る仕組みがほしい場合に向いています。
@@ -395,7 +395,7 @@ A page with nothing else, playing as functions, a hint, an arrow puzzle, a maze 
 
 There are 1,024 maze levels and more. The ways to play, the shapes, how difficulty is measured, colossal, tall and solid mazes, stones and playing on a page are in [ways-and-levels.md](docs/guides/ways-and-levels.md).
 
-迷路の問題は1,024などがあります。遊び方、形、難しさの測り方、超巨大、縦長、立体の迷路、石、ページで遊ぶ方法は次のガイドにあります：[日本語版](docs/guides/ja/ways-and-levels.md)。
+迷路の問題は1,024問以上あります。遊び方、形、難しさの測り方、超巨大、縦長、立体の迷路、石、ページで遊ぶ方法は次のガイドにあります：[日本語版](docs/guides/ja/ways-and-levels.md)。
 
 ## Drawing / 描画
 
@@ -498,7 +498,7 @@ sense, as in 迷宮入り, a case that goes unsolved. It is also the word Japane
 goes down into: the Japanese Wikipedia's article on [ダンジョン](https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3) (the dungeon of a game) says that in
 Japanese it is often called 地下迷宮, an underground labyrinth, or simply 迷宮. The everyday word for a maze to draw a line through, on paper, is 迷路 (*meiro*); 迷宮 is the one for a labyrinth you can be lost in. (The sources were read on 2026-10-01.)
 
-*迷宮*（Meikyuu、「めいきゅう」）は日本語でラビリンスのことです。「迷」の字は、[Wiktionary](https://en.wiktionary.org/wiki/%E8%BF%B7) では道に迷う、戸惑うという意味で、「宮」は[宮殿や神社](https://en.wiktionary.org/wiki/%E5%AE%AE)です。つまり、人を迷わせる宮殿です。Wiktionary の[迷宮](https://en.wiktionary.org/wiki/%E8%BF%B7%E5%AE%AE)の項は「maze, labyrinth」とし、「迷宮入り」（事件が解決しないこと）のようなたとえの意味にも触れています。日本のゲームでは、プレイヤーが下りていく場所を指す言葉でもあります。日本語版 Wikipedia の[ダンジョン](https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3)の記事は、日本語では地下迷宮、または単に迷宮とよく呼ぶと書いています。紙に線を引いて解く迷路を指す日常の言葉は*迷路*（meiro）で、迷宮は中で迷い込むようなラビリンスの言葉です。（出典は2026年10月1日に読みました。）
+*迷宮*（Meikyuu、「めいきゅう」）は日本語でラビリンスのことです。「迷」の字は、[Wiktionary](https://en.wiktionary.org/wiki/%E8%BF%B7) では道に迷う、戸惑うという意味で、「宮」は[宮殿や神社](https://en.wiktionary.org/wiki/%E5%AE%AE)です。つまり、人を迷わせる宮殿です。Wiktionary の[迷宮](https://en.wiktionary.org/wiki/%E8%BF%B7%E5%AE%AE)の項は「maze, labyrinth」とし、「迷宮入り」（事件が解決しないこと）のようなたとえの意味にも触れています。日本のゲームでは、プレイヤーが下りていく場所を指す言葉でもあります。日本語版 Wikipedia の[ダンジョン](https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3)の記事は、日本語では地下迷宮、または単に迷宮とよく呼ぶと書いています。紙に線を引いて解く迷路を指す日常の言葉は*迷路*（meiro）で、迷宮は中で迷い込むようなラビリンスを指す言葉です。（出典は2026年10月1日に読みました。）
 
 ## Where it comes from, and where it is used / 由来と使用先
 
@@ -507,7 +507,7 @@ Meikyuu is a package of the family that [itsutsu.com](https://itsutsu.com)'s gam
 [Think Labyrinth](https://www.astrolog.org/labyrnth/algrithm.htm) for the vocabulary of textures. Only prose was read, never anyone's code, and `docs/MAZES.md` links all of it. The arrow puzzles are a genre of
 tapping puzzle; this package's rules and its way of making them backwards are its own.
 
-Meikyuu は、[itsutsu.com](https://itsutsu.com) のゲームを作っているパッケージのファミリーの1つです。迷路の生成方法は文献にある標準的なもので、説明を読んでここで書いています。Jamis Buck の[迷路アルゴリズムのまとめ](https://weblog.jamisbuck.org/2011/2/7/maze-generation-algorithm-recap)と著書 [*Mazes for Programmers*](https://pragprog.com/titles/jbmaze/mazes-for-programmers/)、質感の用語は Walter Pullen の [Think Labyrinth](https://www.astrolog.org/labyrnth/algrithm.htm) です。読んだのは文章だけで、他人のコードは読んでいません。`docs/MAZES.md` にすべてのリンクがあります。矢印パズルはタップするパズルの一種で、このパッケージのルールと後ろ向きに作る方法は独自のものです。
+Meikyuu は、[itsutsu.com](https://itsutsu.com) のゲームの土台になっているパッケージファミリーの1つです。迷路の生成方法は文献にある標準的なもので、説明を読んで、このパッケージ用に書いたものです。Jamis Buck の[迷路アルゴリズムのまとめ](https://weblog.jamisbuck.org/2011/2/7/maze-generation-algorithm-recap)と著書 [*Mazes for Programmers*](https://pragprog.com/titles/jbmaze/mazes-for-programmers/)、質感の用語は Walter Pullen の [Think Labyrinth](https://www.astrolog.org/labyrnth/algrithm.htm) です。読んだのは文章だけで、他人のコードは読んでいません。`docs/MAZES.md` にすべてのリンクがあります。矢印パズルはタップするパズルの一種で、このパッケージのルールと後ろ向きに作る方法は独自のものです。
 
 ### Used by / 使っているサイト
 

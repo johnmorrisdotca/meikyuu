@@ -62,4 +62,4 @@ const solution = solutionOf(buildMaze(recipe));        // the one way through, c
 | `newMazeGame(maze)`, `pressMaze`, `dragMaze`, `liftMaze`, `undoMaze`, `hintMaze` | 迷路に引く線を、ただの関数で扱う |
 | `levelOf(kind, number)`, `findMazeLevels(query)` | 番号付きの問題の一覧と、問題の検索 |
 | `drawMaze(maze, options?)`, `drawArrows(board, options?)` | 迷路や矢印の盤を SVG の文字列にする |
-| `mountMeikyuu(element, options?)` and `<meikyuu-board>` | 要素の中で遊ぶ盤、またはタグ1つ |
+| `mountMeikyuu(element, options?)` と `<meikyuu-board>` | 要素の中で遊ぶ盤、またはタグ1つ |
