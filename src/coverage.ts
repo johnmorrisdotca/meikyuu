@@ -1,7 +1,7 @@
 /**
  * HOW MUCH OF THE MAP THE ANSWER COVERS (`coverageOf`): the second half of a maze's difficulty. The first half (`difficultyOf`'s six terms) counts what
  * a person meets on the way: forks, traps, wrong turns, bends, the size of it all. It cannot tell a maze whose answer crosses the whole map from one
- * of the very same size whose answer stays in a corner and a short arm, and the second is the easier to play. The owner, 2026-10-06: a Huge cross maze
+ * of the very same size whose answer stays in a corner and a short arm, and the second is the easier to play. For example, a Huge cross maze
  * whose answer sat in the middle and one arm, 134 cells of 4,736, read four dots of five. The family's rule, written once for every package with levels
  * (LEVELS-STANDARD.md in johnmorrisdotca/.github), is: **a level's difficulty counts how much of the map its answer covers.**
  *
