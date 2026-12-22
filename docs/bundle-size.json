@@ -25,6 +25,10 @@
       "minified": 67869,
       "gzip": 20573
     },
+    "./catalogue": {
+      "minified": 450759,
+      "gzip": 118843
+    },
     "./levels/tall": {
       "minified": 88487,
       "gzip": 21771

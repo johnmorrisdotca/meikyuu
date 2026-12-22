@@ -34,6 +34,10 @@
       "en": "Numbered puzzle levels",
       "ja": "番号付きの問題"
     },
+    "./catalogue": {
+      "en": "Level catalogue and tags",
+      "ja": "問題の一覧とタグ"
+    },
     "./levels/tall": {
       "en": "Tall maze levels",
       "ja": "縦長の迷路"

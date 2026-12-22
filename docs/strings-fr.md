@@ -123,3 +123,66 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `faceMeLabel` | Turn the solid so that the end of your line faces you | Tourner le solide pour que le bout de votre ligne soit face à vous |
 | `solidTurnMode` | Turn only | Tourner seulement |
 | `solidTurnModeLabel` | Drag anywhere to turn the solid, instead of drawing | Glisser n'importe où pour tourner le solide, au lieu de tracer |
+
+## Level tags
+
+Made from `src/tags.data.ts`: each tag's name and the other words that find it.
+
+| Tag | English | French | English search words | French search words |
+| --- | --- | --- | --- | --- |
+| `puzzle` | Puzzle | Casse-tête | puzzle game, brain teaser | jeu de réflexion |
+| `one-player` | One player | Un joueur | single player, solo, 1 player | solo, un seul joueur |
+| `maze` | Maze | Labyrinthe | mazes, labyrinth | labyrinthes, dédale |
+| `arrow-puzzle` | Arrow puzzle | Casse-tête à flèches | arrows, arrow maze | flèches |
+| `mixed-puzzle` | Mixed puzzle | Casse-tête mixte | mixed board, arrows and maze | mixte, flèches et labyrinthe |
+| `solid-maze` | 3D maze | Labyrinthe 3D | solid maze, 3d maze, surface maze | labyrinthe en volume, solide |
+| `dice` | Dice | Dés | die, dice maze, polyhedron | dé, polyèdre |
+| `tall` | Tall maze | Labyrinthe en hauteur | tall, portrait, phone maze | en hauteur, vertical |
+| `colossal` | Colossal maze | Labyrinthe colossal | colossal, giant, enormous | colossal, géant |
+| `shaped` | Shaped board | Forme découpée | shaped, shaped maze | forme |
+| `square` | Square | Carré | square grid, squares | carrés, grille carrée |
+| `hex` | Hexagons | Hexagones | hexagonal, hex, honeycomb | hexagonal, nid d'abeille |
+| `triangle` | Triangles | Triangles | triangular, triangle grid | triangulaire |
+| `circle` | Circle | Cercle | circular, round, theta maze | circulaire, rond |
+| `heart` | Heart | Cœur | heart shaped, love | coeur |
+| `leaf` | Leaf | Feuille | leaf shaped | en feuille |
+| `star` | Star | Étoile | star shaped | étoilé |
+| `ring` | Ring | Anneau | ring shaped | en anneau |
+| `diamond` | Diamond | Losange | diamond shaped, rhombus | en losange |
+| `cross` | Cross | Croix | cross shaped, plus shaped | en croix |
+| `moon` | Moon | Lune | moon shaped, crescent | croissant de lune |
+| `hexagon` | Big hexagon | Grand hexagone | hexagon outline | grand hexagone |
+| `pyramid` | Pyramid | Pyramide | pyramid shaped | en pyramide |
+| `cube` | Cube | Cube | d6, six-sided die | d6 |
+| `sphere` | Sphere | Sphère | ball, globe | boule |
+| `tetrahedron` | Tetrahedron | Tétraèdre | d4, four-sided die | d4 |
+| `octahedron` | Octahedron | Octaèdre | d8, eight-sided die | d8 |
+| `icosahedron` | Icosahedron | Icosaèdre | d20, twenty-sided die | d20 |
+| `prism` | Triangular prism | Prisme triangulaire | prism, d3 | prisme |
+| `trapezohedron` | Trapezohedron | Trapézoèdre | d10, ten-sided die | d10 |
+| `dodecahedron` | Dodecahedron | Dodécaèdre | d12, twelve-sided die | d12 |
+| `rhombic-dodecahedron` | Rhombic dodecahedron | Dodécaèdre rhombique | rhombic | rhombique |
+| `bipyramid` | Bipyramid | Bipyramide | d16, sixteen-sided die | d16 |
+| `icositetrahedron` | Icositetrahedron | Icositétraèdre | d24, twenty-four-sided die | d24 |
+| `triacontahedron` | Triacontahedron | Triacontaèdre | d30, thirty-sided die | d30 |
+| `box` | Box | Boîte | cuboid, brick | pavé |
+| `torus` | Torus | Tore | donut, doughnut | beigne, beignet |
+| `enter-leave` | Enter and leave | Entrer et sortir | entrance to exit, in and out | de l'entrée à la sortie |
+| `to-goal` | Find the goal | Trouver l'arrivée | goal, goal puzzle | arrivée |
+| `centre-out` | Out from the centre | Sortir du centre | centre out, center out, escape from the middle | du centre vers la sortie |
+| `keys` | Collect the keys | Ramasser les clés | keys, keys and gates, key maze | clés, clé |
+| `locked-arrows` | Locked arrows | Flèches verrouillées | locks, locked | verrous |
+| `depth-first` | Depth-first | Parcours en profondeur | backtracker, recursive backtracker, depth first search | exploration en profondeur, retour sur trace |
+| `hunt-and-kill` | Hunt and kill | Chasse et abattage | hunt | chasse |
+| `growing-tree` | Growing tree | Arbre en croissance | growing tree algorithm | algorithme de l'arbre en croissance |
+| `prim` | Prim's algorithm | Algorithme de Prim | prim | prim |
+| `kruskal` | Kruskal's algorithm | Algorithme de Kruskal | kruskal | kruskal |
+| `wilson` | Wilson's algorithm | Algorithme de Wilson | wilson | wilson |
+| `eller` | Eller's algorithm | Algorithme d'Eller | eller | eller |
+| `small` | Small | Petit | little, mini | petite |
+| `medium-size` | Medium size | Taille moyenne | mid-size | moyenne taille |
+| `large` | Large | Grand | big | grande |
+| `huge` | Huge | Très grand | very big, very large | immense, très grande |
+| `easy` | Easy | Facile | beginner | débutant |
+| `medium` | Medium | Moyen | intermediate | intermédiaire, moyenne |
+| `hard` | Hard | Difficile | difficult, expert, challenging | ardu |

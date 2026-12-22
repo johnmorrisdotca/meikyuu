@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A new entry, `@johnmorrisdotca/meikyuu/catalogue`, lists the levels of the maze, arrow, mixed, tall, colossal and solid lists with tags by kind (shape, way to play, size, difficulty and more) in English, Japanese and French, and finds and counts them by text or tag. 形、遊び方、大きさ、難しさなどのタグで、問題を日本語、英語、フランス語で探せるようになりました。
+
 ### Changed
 
 - Use the published family Biome configuration, enforce Vitest coverage floors and check the packed package in `pnpm check`. Pin pnpm and require a release-age window and an explicit allowlist for dependency install scripts.
