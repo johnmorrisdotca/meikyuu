@@ -23,18 +23,35 @@ import { MOST_CELL_PIXELS } from "./viewport.ts";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 // The README and the pages its long sections moved to: what the package says about itself is held to the code across all of them.
-const moved = ["docs/MORE-MAZES.md", "docs/SOLID-MAZES.md", "docs/PLAYING.md"]
+const moved = [
+  "docs/MORE-MAZES.md",
+  "docs/SOLID-MAZES.md",
+  "docs/PLAYING.md",
+  ...[
+    "features",
+    "functions",
+    "more-examples",
+    "ways-and-levels",
+    "making-levels",
+    "reference",
+    "support",
+    "development",
+  ].map((slug) => `docs/guides/${slug}.md`),
+]
   .map((file) => readFileSync(file, "utf8"))
   .join("\n");
 const readme = `${readFileSync("README.md", "utf8")}\n${moved}`;
 
-/** A README section's text, from its heading to the next heading of the same level. */
-const section = (heading) => {
-  const from = readme.indexOf(`\n## ${heading}\n`);
-  if (from < 0) throw new Error(`no “## ${heading}” in the README`);
-  const next = readme.indexOf("\n## ", from + 5);
-  return readme.slice(from, next < 0 ? undefined : next);
+/** A section's text, from its heading (which may go on in Japanese) to the next heading of the same level. */
+const section = (heading, text = readme) => {
+  const found = new RegExp(`\n## ${heading}(?: / [^\n]*)?\n`).exec(text);
+  if (!found) throw new Error(`no “## ${heading}” in the README`);
+  const from = found.index;
+  const next = text.indexOf("\n## ", from + 5);
+  return text.slice(from, next < 0 ? undefined : next);
 };
+// Theming's and Limits' tables are in this guide; the README keeps a pointer under each heading.
+const reference = readFileSync("docs/guides/reference.md", "utf8");
 
 /** The cells of every table row in a piece of text, header and rule rows left out. */
 const rows = (text) =>
@@ -196,7 +213,7 @@ describe("the README's promises", () => {
     const playLight = declarations(play.slice(0, play.indexOf("@media")));
     const playDark = declarations(play.slice(play.indexOf(':root[data-theme="dark"]')).split("}")[0]);
     const table = Object.fromEntries(
-      rows(section("Theming"))
+      rows(section("Theming", reference))
         .filter((row) => row[0].startsWith("`--"))
         .map((row) => [row[0].replace(/`/g, ""), row]),
     );
@@ -256,7 +273,7 @@ describe("the README's promises", () => {
   });
 
   it("states the limits as the code has them", () => {
-    const limits = section("Limits");
+    const limits = section("Limits", reference);
     const biggest = MEIKYUU_MAZE_LEVELS.reduce((a, level) => (level.cells > a.cells ? level : a));
     const smallest = MEIKYUU_MAZE_LEVELS.reduce((a, level) => (level.cells < a.cells ? level : a));
     expect(limits).toContain(
