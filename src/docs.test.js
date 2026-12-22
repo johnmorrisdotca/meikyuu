@@ -17,6 +17,7 @@ import { EFFORT_LEAST, EFFORT_MOST } from "./measure.ts";
 import { MEIKYUU_PLAY_STYLE } from "./playStyle.ts";
 import { MEIKYUU_STRINGS } from "./strings.ts";
 import { MEIKYUU_STYLE } from "./style.ts";
+import { MEIKYUU_TAGS } from "./tags.data.ts";
 import { VERSION } from "./version.ts";
 import { MOST_CELL_PIXELS } from "./viewport.ts";
 
@@ -314,6 +315,21 @@ describe("the README's promises", () => {
       ];
       for (const key of Object.keys(MEIKYUU_STRINGS.en))
         lines.push(`| \`${key}\` | ${cell(MEIKYUU_STRINGS.en[key])} | ${cell(MEIKYUU_STRINGS[code][key] ?? "")} |`);
+      lines.push(
+        "",
+        "## Level tags",
+        "",
+        "Made from `src/tags.data.ts`: each tag's name and the other words that find it.",
+        "",
+        `| Tag | English | ${name} | English search words | ${name} search words |`,
+        "| --- | --- | --- | --- | --- |",
+      );
+      for (const [id, tag] of Object.entries(MEIKYUU_TAGS)) {
+        const label = code === "ja" ? `${tag.ja} (${tag.reading})` : tag.fr;
+        lines.push(
+          `| \`${id}\` | ${cell(tag.en)} | ${cell(label)} | ${cell(tag.search.en.join(", "))} | ${cell(tag.search[code].join(", "))} |`,
+        );
+      }
       const made = `${lines.join("\n")}\n`;
       if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
       expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
