@@ -123,7 +123,7 @@ export const MEIKYUU_TAGS: Readonly<Record<MeikyuuTagId, MeikyuuTagDefinition>> 
     reading: "やじるしぱずる",
     fr: "Casse-tête à flèches",
     parent: "puzzle",
-    search: { en: ["arrows", "arrow maze", "tap away"], ja: ["矢印", "やじるし"], fr: ["flèches"] },
+    search: { en: ["arrows", "arrow maze"], ja: ["矢印", "やじるし"], fr: ["flèches"] },
   },
   "mixed-puzzle": {
     en: "Mixed puzzle",

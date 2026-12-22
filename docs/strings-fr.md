@@ -133,7 +133,7 @@ Made from `src/tags.data.ts`: each tag's name and the other words that find it.
 | `puzzle` | Puzzle | Casse-tête | puzzle game, brain teaser | jeu de réflexion |
 | `one-player` | One player | Un joueur | single player, solo, 1 player | solo, un seul joueur |
 | `maze` | Maze | Labyrinthe | mazes, labyrinth | labyrinthes, dédale |
-| `arrow-puzzle` | Arrow puzzle | Casse-tête à flèches | arrows, arrow maze, tap away | flèches |
+| `arrow-puzzle` | Arrow puzzle | Casse-tête à flèches | arrows, arrow maze | flèches |
 | `mixed-puzzle` | Mixed puzzle | Casse-tête mixte | mixed board, arrows and maze | mixte, flèches et labyrinthe |
 | `solid-maze` | 3D maze | Labyrinthe 3D | solid maze, 3d maze, surface maze | labyrinthe en volume, solide |
 | `dice` | Dice | Dés | die, dice maze, polyhedron | dé, polyèdre |

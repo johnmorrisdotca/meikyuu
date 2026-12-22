@@ -133,7 +133,7 @@ Made from `src/tags.data.ts`: each tag's name and the other words that find it.
 | `puzzle` | Puzzle | パズル (ぱずる) | puzzle game, brain teaser | パズルゲーム |
 | `one-player` | One player | 一人用 (ひとりよう) | single player, solo, 1 player | 一人で遊ぶ, ひとりであそぶ, 1人用 |
 | `maze` | Maze | 迷路 (めいろ) | mazes, labyrinth | 迷宮, めいきゅう |
-| `arrow-puzzle` | Arrow puzzle | 矢印パズル (やじるしぱずる) | arrows, arrow maze, tap away | 矢印, やじるし |
+| `arrow-puzzle` | Arrow puzzle | 矢印パズル (やじるしぱずる) | arrows, arrow maze | 矢印, やじるし |
 | `mixed-puzzle` | Mixed puzzle | 混合パズル (こんごうぱずる) | mixed board, arrows and maze | 矢印と迷路, ミックス |
 | `solid-maze` | 3D maze | 立体迷路 (りったいめいろ) | solid maze, 3d maze, surface maze | 3D迷路, 立体 |
 | `dice` | Dice | サイコロ (さいころ) | die, dice maze, polyhedron | ダイス, 多面体, ためんたい |
