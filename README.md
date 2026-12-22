@@ -484,9 +484,9 @@ What is done and what could come next is in [support.md](docs/guides/support.md#
 
 ## Architecture / 構成
 
-The cell graph, recipes, immutable game state, views and measured difficulty are explained in the [architecture guide](docs/guides/architecture.md), which preserves this overview. The [complete source tree](docs/ARCHITECTURE.md) remains checked against the files.
+The [architecture guide](docs/guides/architecture.md) explains the cell graph, recipes, immutable game state, views and measured difficulty. The [complete source tree](docs/ARCHITECTURE.md) remains checked against the files.
 
-マスのつながり、レシピ、変更しないゲームの状態、表示、測った難しさについては、[構成ガイド](docs/guides/ja/architecture.md)で説明していて、この概要も残しています。[ソースの全体の一覧](docs/ARCHITECTURE.md)は、引き続きファイルと照らし合わせて確認しています。
+マスのつながり、レシピ、変更しないゲームの状態、表示、測った難しさについては、[構成ガイド](docs/guides/ja/architecture.md)で説明しています。[ソースの全体の一覧](docs/ARCHITECTURE.md)は、引き続きファイルと照らし合わせて確認しています。
 
 ## The name / 名前
 
@@ -615,9 +615,9 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
-The latest release, 3.4.0, adds French to the board's words; 3.3.0 made the wheel zoom and added an embed panel and tested usage examples.
+The latest release, 3.5.0, adds tags to the levels, searched through the new `catalogue` entry, and puts this README in two languages; 3.4.0 added French to the board's words.
 
-最新のリリース 3.4.0 では盤の言葉にフランス語が加わりました。3.3.0 ではホイールで拡大できるようにし、埋め込みパネルとテスト済みの使用例を追加しました。
+最新のリリース 3.5.0 では、問題にタグを付けて新しい `catalogue` エントリーで探せるようにし、この README を英語と日本語にしました。3.4.0 では盤の言葉にフランス語が加わりました。
 
 ## Licence / ライセンス
 

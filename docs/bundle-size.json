@@ -3,7 +3,7 @@
   "entries": {
     ".": {
       "minified": 32861,
-      "gzip": 12674
+      "gzip": 12673
     },
     "./draw": {
       "minified": 33744,
@@ -26,8 +26,8 @@
       "gzip": 20573
     },
     "./catalogue": {
-      "minified": 450759,
-      "gzip": 118843
+      "minified": 451071,
+      "gzip": 118893
     },
     "./levels/tall": {
       "minified": 88487,
