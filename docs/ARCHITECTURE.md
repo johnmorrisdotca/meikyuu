@@ -1,6 +1,6 @@
 # Architecture: the source tree
 
-The file-by-file tree of Meikyuu's source, from [the README's Architecture section](../README.md#architecture). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
+The file-by-file tree of Meikyuu's source, from [the README's Architecture section](../README.md#architecture--構成). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
 
 Everything that decides a maze or a game is a plain function over a cell graph, with no DOM. The drawing is SVG text in an entry of its own,
 so a server that only builds mazes never loads it, and the page's part (the mount and the element) is another.
