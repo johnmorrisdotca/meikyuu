@@ -388,6 +388,18 @@ console.log(levelOf("maze", 40)?.code);                                   // →
 console.log(mazeLevelOfSize("medium", 40)?.number);                       // → 296
 ```
 
+### Find levels by kind / 種類で問題を探す
+
+`@johnmorrisdotca/meikyuu/catalogue` tags every numbered level (not the 1.0.0 ones) by shape, way to play, size and difficulty, and searches them in English, Japanese or French. It loads all the level lists.
+
+`@johnmorrisdotca/meikyuu/catalogue` は、番号付きのすべての問題（1.0.0の問題を除く）に形、遊び方、大きさ、難しさのタグを付け、日本語、英語、フランス語で探せるようにします。すべての問題の一覧を読み込みます。
+
+```ts
+import { findLevels } from "@johnmorrisdotca/meikyuu/catalogue";
+
+console.log(findLevels("circular maze").length, findLevels("縦長迷路").length);
+```
+
 ### Play it as functions
 
 A line drawn through a maze is a game, and every move is a pure function that returns a new game, so a server, a page and a test play by the same rules. Draw the way from the start to the goal, cell by cell, and the game says it is solved:
