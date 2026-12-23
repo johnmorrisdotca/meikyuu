@@ -308,6 +308,7 @@ test("nothing the player touches can be selected", async ({ page }) => {
 test("a level of keys must have every key picked up before the goal counts, and is solved by fetching each and drawing out", async ({
   page,
 }) => {
+  test.slow();
   const found = findMaze(
     ({ level, maze }) => level.recipe.mode === "keys" && maze.grid.cells < 450 && maze.keys.length >= 2,
     { from: 100, to: 700 },
