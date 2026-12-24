@@ -45,7 +45,7 @@ description: "色のプロパティとライト、ダークの値、そして制
 .meikyuu-play { --mkp-accent: #8a1c1c; }
 ```
 
-デモのページが実際の例です。緑のフェルトと布の模様はファミリー共通のスタイルシート [`demo/family.css`](../../../demo/family.css) で、兄弟パッケージのどのデモでもまったく同じファイルであり、テストがそのハッシュを確かめています。動きを減らす設定では、盤の何も動きません。
+デモのページが実際の例です。緑のフェルトと布の模様はファミリー共通のスタイルシート（[`@johnmorrisdotca/kazoku-ui`](https://github.com/johnmorrisdotca/kazoku-ui) の `family.css`）で、兄弟パッケージのどのデモでも同じものです。動きを減らす設定では、盤の何も動きません。
 
 ## 制限
 
