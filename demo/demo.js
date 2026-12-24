@@ -123,7 +123,7 @@ const WORDS = {
   },
   ja: {
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch: "指やマウスで線を引いて、迷路を抜けるゲームです。",
     name: "「迷宮」は、迷（道に迷う）と宮（宮殿）で、ラビリンスのことです。",
     nameLink: "名前について（英語）",
