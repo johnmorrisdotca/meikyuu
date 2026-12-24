@@ -45,7 +45,7 @@ Nothing here is branded. The drawing and the playable board are coloured by cust
 .meikyuu-play { --mkp-accent: #8a1c1c; }
 ```
 
-The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, [`demo/family.css`](../../demo/family.css), which is the same file byte for byte in every sibling's demo, and a test holds it to its hash. With reduced motion asked for, nothing in the board moves.
+The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, `family.css` from [`@johnmorrisdotca/kazoku-ui`](https://github.com/johnmorrisdotca/kazoku-ui), the same one in every sibling's demo. With reduced motion asked for, nothing in the board moves.
 
 ## Limits
 

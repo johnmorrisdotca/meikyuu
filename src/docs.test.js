@@ -1,9 +1,8 @@
 // The documents and the demo, held to the source. Plain JavaScript, so that reading files needs no Node types.
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
+import { FAMILY, familyRepo } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { describe, expect, it } from "vitest";
-import { FAMILY, familyRepo } from "../scripts/family-template.mjs";
 
 import { MEIKYUU_ALGORITHMS } from "./algorithms.ts";
 import { ARROW_HEARTS } from "./arrowGame.ts";
@@ -100,12 +99,6 @@ describe("the documents", () => {
   it("say in the README how many levels there are, as the list has them", () => {
     expect(readme).toContain(`${MEIKYUU_MAZE_LEVELS.length.toLocaleString("en-US")} maze levels`);
   });
-
-  it("keep the family's stylesheet byte for byte, as its first line's hash says", () => {
-    const [first, ...rest] = readFileSync("demo/family.css", "utf8").split("\n");
-    const hash = /sha256 of every line after this one: ([0-9a-f]{64})/.exec(first)?.[1];
-    expect(createHash("sha256").update(rest.join("\n")).digest("hex")).toBe(hash);
-  });
 });
 
 describe("the README's promises", () => {
@@ -201,6 +194,14 @@ describe("the README's promises", () => {
       "thirty-nine",
       "forty",
       "forty-one",
+      "forty-two",
+      "forty-three",
+      "forty-four",
+      "forty-five",
+      "forty-six",
+      "forty-seven",
+      "forty-eight",
+      "forty-nine",
     ];
     expect(block).toContain(`one of ${words[family.length]} packages`);
     expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);

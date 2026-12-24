@@ -24,7 +24,7 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch:
       "迷路、矢印パズル、またはUTCの日替わりレベルを選び、プレビューを確認して、ページに埋め込むコードをコピーできます。",
     name: "「迷宮」は英語のlabyrinthに当たる日本語です。",

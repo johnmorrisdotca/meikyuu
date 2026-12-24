@@ -162,6 +162,7 @@ test("the cloth patches in the family's header change the table the board sits o
       .locator(at("board"))
       .evaluate((el) => getComputedStyle(el.ownerDocument.documentElement).getPropertyValue("--felt").trim());
   const before = await felt();
+  await page.locator("kazoku-menu.fam-menu button.opener").click();
   await page.locator('button[data-cloth="blue"]').click();
   expect(await felt()).not.toBe(before);
   await page.reload();
