@@ -26,12 +26,30 @@ const ICON =
 const NOTICE = "https://github.com/johnmorrisdotca/meikyuu/blob/main/LICENSE";
 const NAMES = { en: "Meikyuu 迷宮", ja: "迷宮 Meikyuu" };
 const INDEX_TEXTS = {
-  en: { name: NAMES.en, what: "maze generator and maze game", description: "Play Meikyuu, a maze game of over a thousand levels: mazes on squares, hexagons, triangles, circles and cut-out shapes, from a few cells to thousands, tall ones for a phone held upright, with arrow puzzles too. Draw with a finger or the mouse, zoom in and out. Free and open source, in English and Japanese." },
-  ja: { name: NAMES.ja, what: "迷路の生成と迷路ゲーム", description: "1,000レベルを超える迷路ゲームです。四角形、六角形、三角形、円、切り抜いた形の迷路が、数マスのものから数千マスのものまであります。スマートフォンを縦に持って遊べる縦長の迷路や、矢印パズルもあります。指かマウスで線を引き、拡大と縮小ができます。英語と日本語で使える、無料のオープンソースです。" },
+  en: {
+    name: NAMES.en,
+    what: "maze generator and maze game",
+    description:
+      "Play Meikyuu, a maze game of over a thousand levels: mazes on squares, hexagons, triangles, circles and cut-out shapes, from a few cells to thousands, tall ones for a phone held upright, with arrow puzzles too. Draw with a finger or the mouse, zoom in and out. Free and open source, in English and Japanese.",
+  },
+  ja: {
+    name: NAMES.ja,
+    what: "迷路の生成と迷路ゲーム",
+    description:
+      "1,000レベルを超える迷路ゲームです。四角形、六角形、三角形、円、切り抜いた形の迷路が、数マスのものから数千マスのものまであります。スマートフォンを縦に持って遊べる縦長の迷路や、矢印パズルもあります。指かマウスで線を引き、拡大と縮小ができます。英語と日本語で使える、無料のオープンソースです。",
+  },
 };
 const BUILDER_TEXTS = {
-  en: { name: NAMES.en, what: "build a puzzle embed", description: "Choose a maze, arrow puzzle or daily level, preview it and copy the embed code." },
-  ja: { name: NAMES.ja, what: "パズルの埋め込みを作る", description: "迷路、矢印パズル、今日のレベルから選び、表示を確かめて、埋め込みコードをコピーできます。" },
+  en: {
+    name: NAMES.en,
+    what: "build a puzzle embed",
+    description: "Choose a maze, arrow puzzle or daily level, preview it and copy the embed code.",
+  },
+  ja: {
+    name: NAMES.ja,
+    what: "パズルの埋め込みを作る",
+    description: "迷路、矢印パズル、今日のレベルから選び、表示を確かめて、埋め込みコードをコピーできます。",
+  },
 };
 const credits = pageCreditsHtml(
   {
@@ -152,7 +170,10 @@ const builderParts = {
 writeFileSync(
   "site/builder.html",
   framed(
-    readFileSync("demo/builder.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => builderParts[key]),
+    readFileSync("demo/builder.html", "utf8").replace(
+      /<!-- ?family:([A-Za-z]+) ?-->/g,
+      (_match, key) => builderParts[key],
+    ),
     BUILDER_TEXTS,
   ),
 );

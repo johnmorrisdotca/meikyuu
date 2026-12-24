@@ -52,8 +52,7 @@ const WORDS = {
   en: {
     pageDocs: "Docs",
     pageApi: "API",
-    pitch:
-      "Get through mazes by drawing a line with a finger or the mouse.",
+    pitch: "Get through mazes by drawing a line with a finger or the mouse.",
     name: "Meikyuu (迷宮) is Japanese for labyrinth: 迷, to be lost, and 宮, a palace.",
     nameLink: "About the name",
     play: "Play",
@@ -125,8 +124,7 @@ const WORDS = {
   ja: {
     pageDocs: "ドキュメント",
     pageApi: "API（英語）",
-    pitch:
-      "指やマウスで線を引いて、迷路を抜けるゲームです。",
+    pitch: "指やマウスで線を引いて、迷路を抜けるゲームです。",
     name: "「迷宮」は、迷（道に迷う）と宮（宮殿）で、ラビリンスのことです。",
     nameLink: "名前について（英語）",
     play: "遊ぶ",
