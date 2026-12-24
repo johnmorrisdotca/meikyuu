@@ -52,8 +52,7 @@ const WORDS = {
   en: {
     pageDocs: "Docs",
     pageApi: "API",
-    pitch:
-      "Draw a line through the labyrinth with a finger or the mouse. Over a thousand mazes, from a few cells to thousands, in every shape, tall ones for a phone held upright, and arrow puzzles too. Zoom in and out with a pinch or the wheel.",
+    pitch: "Get through mazes by drawing a line with a finger or the mouse.",
     name: "Meikyuu (迷宮) is Japanese for labyrinth: 迷, to be lost, and 宮, a palace.",
     nameLink: "About the name",
     play: "Play",
@@ -125,8 +124,7 @@ const WORDS = {
   ja: {
     pageDocs: "ドキュメント",
     pageApi: "API（英語）",
-    pitch:
-      "指やマウスで、迷宮の中に線を引いて進みます。数マスから数千マスまで千を超える迷路が、あらゆる形で並びます。スマホを縦に持って遊ぶ縦長の迷路も、矢印パズルもあります。ピンチやホイールで拡大・縮小できます。",
+    pitch: "指やマウスで線を引いて、迷路を抜けるゲームです。",
     name: "「迷宮」は、迷（道に迷う）と宮（宮殿）で、ラビリンスのことです。",
     nameLink: "名前について（英語）",
     play: "遊ぶ",

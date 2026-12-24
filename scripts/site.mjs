@@ -3,6 +3,7 @@
 // compiled library beside it.
 import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
+import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
 import { API_CSS, apiPage } from "./api.mjs";
@@ -20,6 +21,45 @@ import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 const id = "meikyuu";
 const ICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23f3efe4'%3E迷%3C/text%3E%3C/svg%3E";
+
+// What each page says it is (kazoku-ui's page-frame): the header line, the title and the description are these same words.
+const NOTICE = "https://github.com/johnmorrisdotca/meikyuu/blob/main/LICENSE";
+const NAMES = { en: "Meikyuu 迷宮", ja: "迷宮 Meikyuu" };
+const INDEX_TEXTS = {
+  en: {
+    name: NAMES.en,
+    what: "maze generator and maze game",
+    description:
+      "Play Meikyuu, a maze game of over a thousand levels: mazes on squares, hexagons, triangles, circles and cut-out shapes, from a few cells to thousands, tall ones for a phone held upright, with arrow puzzles too. Draw with a finger or the mouse, zoom in and out. Free and open source, in English and Japanese.",
+  },
+  ja: {
+    name: NAMES.ja,
+    what: "迷路の生成と迷路ゲーム",
+    description:
+      "1,000レベルを超える迷路ゲームです。四角形、六角形、三角形、円、切り抜いた形の迷路が、数マスのものから数千マスのものまであります。スマートフォンを縦に持って遊べる縦長の迷路や、矢印パズルもあります。指かマウスで線を引き、拡大と縮小ができます。英語と日本語で使える、無料のオープンソースです。",
+  },
+};
+const BUILDER_TEXTS = {
+  en: {
+    name: NAMES.en,
+    what: "build a puzzle embed",
+    description: "Choose a maze, arrow puzzle or daily level, preview it and copy the embed code.",
+  },
+  ja: {
+    name: NAMES.ja,
+    what: "パズルの埋め込みを作る",
+    description: "迷路、矢印パズル、今日のレベルから選び、表示を確かめて、埋め込みコードをコピーできます。",
+  },
+};
+const credits = pageCreditsHtml(
+  {
+    en: "The mazes and levels are this package's own work, under the MIT licence.",
+    ja: "迷路とレベルはこのパッケージで作ったものです（MITライセンス）。",
+  },
+  { href: NOTICE },
+);
+const framed = (html, texts) =>
+  html.replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true })).replace("<!--frame:credits-->", credits);
 
 const uses = [
   `import { buildMaze, measureMaze } from "@johnmorrisdotca/meikyuu";`,
@@ -47,9 +87,8 @@ const ALT = "Meikyuu: a circular, a heart-shaped, a hexagon and a triangle maze,
 const pageParts = {
   head: familyHead({
     id,
-    title: "Meikyuu 迷宮 — Maze generator and maze game",
-    description:
-      "Play Meikyuu, a maze game of over a thousand levels: mazes on squares, hexagons, triangles, circles and cut-out shapes, from a few cells to thousands, tall ones for a phone held upright, with arrow puzzles too. Draw with a finger or the mouse, zoom in and out. Free and open source, in English and Japanese.",
+    title: pageTitle(INDEX_TEXTS.en),
+    description: INDEX_TEXTS.en.description,
     ogTitle: "Meikyuu 迷宮 — Maze generator and maze game",
     ogDescription:
       "Draw a line through over a thousand mazes, from tiny to huge, in every shape, and tall ones for a phone. Arrow puzzles and mixed ones too.",
@@ -69,9 +108,9 @@ const pageParts = {
   footer: familyFooter({ id }),
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>\n    <script type="module" src="embed-panel.js"></script>`,
 };
-const page = readFileSync("demo/index.html", "utf8").replace(
-  /<!-- family:([A-Za-z]+) -->/g,
-  (_match, key) => pageParts[key],
+const page = framed(
+  readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => pageParts[key]),
+  INDEX_TEXTS,
 );
 
 rmSync("site", { recursive: true, force: true });
@@ -87,7 +126,7 @@ publishThumbnails(".", "site");
 await build({
   stdin: {
     contents:
-      'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\n',
+      'import "@johnmorrisdotca/kazoku-ui/language-picker/define";\nimport "@johnmorrisdotca/kazoku-ui/theme-switch/define";\nimport "@johnmorrisdotca/kazoku-ui/page-frame/define";\n',
     resolveDir: process.cwd(),
   },
   outfile: "site/kazoku-parts.js",
@@ -116,15 +155,10 @@ writeFileSync(
   `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`,
 );
 const builderParts = {
-  builderHead: familyHead({
-    id,
-    title: "Meikyuu · build a puzzle embed",
-    description: "Choose a maze, arrow puzzle or daily level, preview it and copy the embed code.",
-  }),
+  head: familyHead({ id, title: pageTitle(BUILDER_TEXTS.en), description: BUILDER_TEXTS.en.description }),
   builderHeader: familyHeader({
     id,
     links: [
-      { href: "./", say: "toGallery" },
       { href: "docs/index.html", say: "pageDocs" },
       { href: "api.html", say: "pageApi" },
     ],
@@ -135,8 +169,30 @@ const builderParts = {
 };
 writeFileSync(
   "site/builder.html",
-  readFileSync("demo/builder.html", "utf8").replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => builderParts[key]),
+  framed(
+    readFileSync("demo/builder.html", "utf8").replace(
+      /<!-- ?family:([A-Za-z]+) ?-->/g,
+      (_match, key) => builderParts[key],
+    ),
+    BUILDER_TEXTS,
+  ),
 );
 
 cpSync("demo/embed", "site/embed", { recursive: true });
+// The embed page's small credit line, and the module that draws it.
+writeFileSync(
+  "site/embed/index.html",
+  readFileSync("demo/embed/index.html", "utf8").replace(
+    "<!--frame:credits-->",
+    pageCreditsHtml({ en: "Puzzle by Meikyuu (MIT)", ja: "パズル：Meikyuu（MIT）" }, { embed: true, href: NOTICE }),
+  ),
+);
+await build({
+  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  outfile: "site/kazoku-page-frame.js",
+  bundle: true,
+  format: "esm",
+  minify: true,
+  logLevel: "silent",
+});
 for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);

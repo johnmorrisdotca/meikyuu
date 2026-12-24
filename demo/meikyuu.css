@@ -1,7 +1,7 @@
 /* Meikyuu's own look, after family.css: the choosers, the board on its table, the settings and the gallery of shapes. */
 :root {
-  --intro-room: 11rem;
-  --intro-room-wide: 6rem;
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
   /* The board's own colours on the felt, each named once: the gold of its marks, the mint of what is good, the cream banner and its ink,
      the shade its boxes sit in, and the pale edge of its buttons. */
   --gold-mark: #ffd23f;
