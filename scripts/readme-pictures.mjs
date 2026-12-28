@@ -107,7 +107,7 @@ const solid = (subject, name) => ({
   subject,
   views: ["desk"],
   scale: 1,
-  url: `/?solid=${name}&solidsize=medium&solidlevel=12&lang=en&help=off`,
+  url: `/?solid=${name}&solidsize=medium&solidlevel=12&lang=en&help=off#solid-board`,
   ready: '[data-testid="solid-board"][data-ready="true"] canvas.mk-solid',
   target: '[data-testid="solid-board"] .mk-box',
 });

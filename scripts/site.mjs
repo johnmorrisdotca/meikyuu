@@ -12,11 +12,11 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
-import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "meikyuu";
@@ -52,15 +52,11 @@ const BUILDER_TEXTS = {
     description: "迷路、矢印パズル、今日のレベルから選び、表示を確かめて、埋め込みコードをコピーできます。",
   },
 };
-const credits = pageCreditsHtml(
-  {
-    en: "The mazes and levels are this package's own work, under the MIT licence.",
-    ja: "迷路とレベルはこのパッケージで作ったものです（MITライセンス）。",
-  },
-  { href: NOTICE },
-);
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
 const framed = (html, texts) =>
-  html.replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true })).replace("<!--frame:credits-->", credits);
+  html
+    .replace("<!--frame:header-->", pageHeaderHtml(texts, { meta: true }))
+    .replace("<!--frame:credits-->", pageCreditsHtml({ en: credits.en, ja: credits.ja }, { href: credits.href }));
 
 const uses = [
   `import { buildMaze, measureMaze } from "@johnmorrisdotca/meikyuu";`,
@@ -106,19 +102,21 @@ const pageParts = {
   }),
   unreviewed: familyUnreviewed({ id }),
   uses: uses.map((line) => `<li><code>${escapeHtml(line)}</code></li>`).join("\n          "),
-  footer: familyFooter({ id }),
+  footer: familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href }),
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>\n    <script type="module" src="embed-panel.js"></script>`,
 };
-const page = framed(
-  readFileSync("demo/index.html", "utf8").replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => pageParts[key]),
-  INDEX_TEXTS,
+const page = withFamilyTabs(
+  readFileSync("demo/index.html", "utf8").replace(
+    /<!-- ?family:([A-Za-z]+) ?-->/g,
+    (match, key) => pageParts[key] ?? match,
+  ),
+  { id, own: [{ id: "forms", en: "Shapes", ja: "形の一覧" }], api: "api.html" },
 );
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
-// The docs builder copies this stylesheet too. Dark mode's more specific selectors keep their own colour.
-writeFileSync("site/family.css", `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n\n:root { --muted: #666a63; }\n`);
+cpSync(familyCssPath(), "site/family.css");
 cpSync("dist", "site/dist", { recursive: true });
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
@@ -135,9 +133,6 @@ await build({
   minify: true,
   logLevel: "silent",
 });
-// The API reference, made from the source: every export of every entry point.
-writeFileSync("site/api.css", API_CSS);
-writeFileSync("site/api.html", apiPage({ id, name: "Meikyuu", icon: ICON }));
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 writeFileSync(
@@ -154,7 +149,7 @@ const builderParts = {
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer: familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href }),
   script: `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`,
 };
 writeFileSync(

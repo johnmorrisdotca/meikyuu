@@ -41,7 +41,13 @@ async function openView(page, view) {
   });
 }
 
-for (const view of views) {
+const tabs = [
+  { name: "how to play", path: "/?lang=en&help=off#how", ready: "#how .fam-facts dd" },
+  { name: "shapes", path: "/?lang=en&help=off#forms", ready: "#solid-board canvas" },
+  { name: "use it", path: "/?lang=en&help=off#embed", ready: "#embed-panel" },
+];
+
+for (const view of [...views, ...tabs]) {
   test(`${view.name} has no axe violations`, async ({ page }) => {
     await openView(page, view);
     const { violations } = await new AxeBuilder({ page }).analyze();
@@ -51,7 +57,9 @@ for (const view of views) {
       ),
     ).toEqual([]);
   });
+}
 
+for (const view of views) {
   test(`${view.name} matches the screenshot`, async ({ page }, testInfo) => {
     test.skip(
       testInfo.project.name !== "chromium-desk" || process.platform !== "linux" || process.arch !== "arm64",

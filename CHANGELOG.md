@@ -6,9 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [3.5.1] - 2026-12-28
+
 ### Changed
 
 - The demo and the builder say at the top what the page is, with a way home, and credit the work above the footer; the embed page shows a small credit line. / デモと埋め込み作成ページの上部にページの内容とホームへのリンクを、フッターの上に出典を表示します。埋め込みページには出典を小さく表示します。
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [3.5.0] - 2026-12-22
 
