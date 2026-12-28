@@ -20,7 +20,7 @@ const boxOf = (page) => page.locator(`${at("solid-board")} .mk-box`);
 
 /** The solid on the page, with its board ready. */
 async function openSolid(page, kind = "cube", size = "small", level = 1) {
-  const errors = await open(page, `?solid=${kind}&solidsize=${size}&solidlevel=${level}`);
+  const errors = await open(page, `?solid=${kind}&solidsize=${size}&solidlevel=${level}#solid-board`);
   await page.waitForSelector(`${at("solid-board")}[data-ready="true"] canvas.mk-solid`);
   await boxOf(page).scrollIntoViewIfNeeded();
   return errors;
@@ -516,7 +516,7 @@ test.describe("the solids", () => {
     page,
     browserName,
   }, info) => {
-    await open(page, "?stones=on&solid=octahedron&solidsize=small&solidlevel=4");
+    await open(page, "?stones=on&solid=octahedron&solidsize=small&solidlevel=4#solid-board");
     await page.waitForSelector(`${at("solid-board")}[data-ready="true"] canvas.mk-solid`);
     await boxOf(page).scrollIntoViewIfNeeded();
     const maze = buildSolidMaze(solidLevelOf("octahedron", "small", 4).recipe);

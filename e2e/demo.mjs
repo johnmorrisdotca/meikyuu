@@ -53,7 +53,10 @@ export async function open(page, query = "") {
   const errors = listen(page);
   await serve(page);
   await page.goto(`/${query}`);
-  await page.waitForSelector(`${at("board")}[data-ready="true"] .mk-box svg[viewBox]`);
+  // An address inside another tab opens that tab, and the board waits behind it.
+  await page.waitForSelector(`${at("board")}[data-ready="true"] .mk-box svg[viewBox]`, {
+    state: query.includes("#") ? "attached" : "visible",
+  });
   return errors;
 }
 
@@ -321,4 +324,12 @@ export async function mixedPlan(number) {
     mistake,
     locked: board.arrows.locked.flatMap((on, id) => (on ? [id] : [])),
   };
+}
+
+/** The page links stand in the header on a desk and in the Menu on a phone: the one that can be pressed. */
+export async function pageLink(page, find) {
+  const link = page.locator("header nav > a").and(find);
+  if (await link.isVisible()) return link;
+  await page.locator("header kazoku-menu.fam-menu .opener").click();
+  return page.locator("header kazoku-menu.fam-menu a").and(find);
 }

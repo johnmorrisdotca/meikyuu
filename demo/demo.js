@@ -100,11 +100,30 @@ const WORDS = {
     arrowsInfo: (shape, arrows, rating) => `${shape} board · ${arrows} arrows · difficulty ${rating} of 100`,
     mixedInfo: (shape, arrows, locked, rating) =>
       `${shape} board · ${arrows} arrows, ${locked} locked · a labyrinth hides the unlock button · difficulty ${rating} of 100`,
+    pageBuilder: "Build an embed",
+    howAim: "Aim",
+    howAimText:
+      "Draw one line from the green start to the goal, with a finger or the mouse. The line cannot cross a wall.",
+    howBack: "Going back",
+    howBackText: "Draw back over your line to shorten it, or press Undo. Restart clears the maze.",
+    howTap: "Finding the way",
+    howTapText: "Hint lights the next stretch. With Tap to extend on, one tap runs the line as far as the next fork.",
+    howWays: "Ways to play",
+    howWaysText:
+      "Go in one side and out the other, find a goal inside, get out from the centre, or collect every key first.",
+    howArrows: "Arrows",
+    howArrowsText: "Tap an arrow and it slides off the board. If another arrow is in its way, you lose a heart.",
+    howMixed: "Mixed",
+    howMixedText: "Some arrows are locked. Get through the small labyrinth to the button that unlocks them.",
+    howStones: "Stones",
+    howStonesText: "Lay a stone beside your line to shut a passage you have given up on. Tap it to take it up.",
+    howSolids: "Solids",
+    howSolidsText: "Some mazes cover a whole die or shape. Drag away from your line to turn it.",
     shapesTitle: "The shapes",
     shapesText: "Each shape is a maze of its own. Press one to play its levels.",
-    moreTitle: "Using it",
+    moreTitle: "In your code",
     moreText:
-      "The board above is the package itself: the rules, the drawing and every level. Each line below is all it takes.",
+      "This site runs on the package itself: the rules, the drawing and every level. Each line below is all it takes.",
     solidsTitle: "Over a solid",
     solidsText:
       "A maze over the whole surface of a die (a d3 to a d30) or a shape (a globe, a box, a cross, a ring, a torus, a star, a heart). Draw from the green start; drag away from your line to turn the solid, and it turns by itself when your line reaches the edge of the side you can see, so the line can cross from one face to the next.",
@@ -167,18 +186,35 @@ const WORDS = {
     off: "なし",
     keep: "進み具合とこの設定は、この端末に残ります。",
     solvedHere: "解けた",
-    mazeInfo: (shape, size, mode, cells, score, place) =>
+    mazeInfo: (size, place, shape, mode, cells, score) =>
       `${size}・レベル${place}／${MEIKYUU_LEVELS_PER_SIZE}・${shape}・${mode}・${cells}マス・難しさ${score}／100`,
-    tallInfo: (shape, size, mode, cells, score, place) =>
-      `縦長 ${size}・レベル${place}／${MEIKYUU_LEVELS_PER_SIZE}・${shape}・${mode}・${cells}マス・難しさ${score}／100`,
     arrowsInfo: (shape, arrows, rating) => `${shape}の盤・矢${arrows}本・難しさ${rating}／100`,
     mixedInfo: (shape, arrows, locked, rating) =>
       `${shape}の盤・矢${arrows}本（うち${locked}本に鍵）・迷宮に解除ボタンが隠れています・難しさ${rating}／100`,
+    pageBuilder: "埋め込みコードの作成",
+    howAim: "目的",
+    howAimText: "緑のスタートからゴールまで、指かマウスで一本の線を引きます。壁は越えられません。",
+    howBack: "戻り方",
+    howBackText: "引いた線を逆にたどるか、「もどす」を押すと、線が短くなります。「やり直す」で線がすべて消えます。",
+    howTap: "道の探し方",
+    howTapText:
+      "「ヒント」で、次に進む道が光ります。「タップで伸ばす」を「あり」にすると、一回のタップで次の分かれ道まで線が伸びます。",
+    howWays: "遊び方の種類",
+    howWaysText:
+      "入口から出口へ抜ける、中のゴールを探す、中心から外へ出る、鍵を全部集めてから出る、の4種類があります。",
+    howArrows: "矢印",
+    howArrowsText: "矢をタップすると、盤の外へすべって出ます。ほかの矢がじゃまをしていると、ハートが一つ減ります。",
+    howMixed: "ミックス",
+    howMixedText: "鍵のかかった矢があります。小さな迷宮を抜けてボタンまで行くと、鍵が開きます。",
+    howStones: "石",
+    howStonesText: "行かないと決めた道は、線のとなりに石を置いてふさげます。石はタップで取り除けます。",
+    howSolids: "立体",
+    howSolidsText: "サイコロや形の表面全体が迷路になったものもあります。線から離れたところをドラッグすると回ります。",
     shapesTitle: "いろいろな形",
     shapesText: "どの形も、それぞれ別の迷路です。押すと、その形のレベルを遊べます。",
-    moreTitle: "使い方",
+    moreTitle: "コードで使う",
     moreText:
-      "上の盤面は、このパッケージそのもの（ルール、描き方、すべてのレベル）で動いています。下の各行がそれぞれ必要なコードのすべてです。",
+      "このサイトは、このパッケージそのもの（ルール、描き方、すべてのレベル）で動いています。下の各行がそれぞれ必要なコードのすべてです。",
     solidsTitle: "立体の上で",
     solidsText:
       "サイコロ（3面から30面まで）や形（球、直方体、十字、リング、トーラス、星、ハート）の、表面全体にわたる迷路です。緑のスタートから線を引きます。線から離れたところをドラッグすると立体が回り、線が見えている面の端に近づくと立体がひとりでに回るので、線は面から面へ渡れます。",
@@ -675,6 +711,7 @@ function gallery() {
         filter.mode = "all";
         const first = levelsOf("maze").find((each) => each.recipe.shape === shape);
         choose("maze", first.number);
+        document.getElementById("tab-play").click();
         document.getElementById("board").scrollIntoView({ block: "nearest" });
       });
       item.append(button);
@@ -748,8 +785,7 @@ putSolid();
 host.dataset.ready = "true";
 
 function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink();

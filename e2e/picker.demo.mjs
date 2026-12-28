@@ -106,15 +106,19 @@ test("the three kinds each have their own list and their own place in it", async
 });
 
 test("the gallery shows each shape as a maze, and pressing one plays that shape's levels", async ({ page }) => {
-  await open(page, "");
+  await open(page, "#gallery");
+  const shapes = page.locator('[data-family-tabs] [role="tab"][href="#forms"]');
   await expect(page.locator("#gallery li")).toHaveCount(13);
   await expect(page.locator("#gallery svg")).toHaveCount(13);
   await page.locator('#gallery button[data-shape="star"]').click();
   await expect(info(page)).toContainText("Star");
   await expect(page.locator('#shapes button[data-value="star"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(at("board"))).toBeVisible();
+  await shapes.click();
   await page.locator('#gallery button[data-shape="circle"]').click();
   await expect(page.locator(`${at("board")} .mk-box svg`)).toHaveAttribute("data-shape", "circle");
   // The gallery is a grid of several to a row, not a long column, at a phone's width and a desk's.
+  await shapes.click();
   const tops = await page.evaluate(() =>
     [...document.querySelectorAll("#gallery li")].slice(0, 4).map((el) => Math.round(el.getBoundingClientRect().top)),
   );
