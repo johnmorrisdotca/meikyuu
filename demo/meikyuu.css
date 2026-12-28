@@ -251,3 +251,11 @@ body[data-kind="tall"] #board {
 .embed-picker {
   margin: 0 0 12px;
 }
+/* On a phone the board takes the width of the frame round the tabs, so that its cells stay big enough for a finger. */
+@media (max-width: 599px) {
+  #play > #board {
+    width: calc(100% + 30px);
+    max-width: none;
+    margin-inline: -15px;
+  }
+}

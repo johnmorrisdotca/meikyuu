@@ -58,11 +58,10 @@ test("API anchors lead through a reference and back to the native table", async 
 test("How to play explains the puzzles in both languages, and the footer credits the mazes", async ({ page }) => {
   const errors = await serve(page);
   const facts = page.locator("#how .fam-facts dd");
-  await page.goto("/?lang=en#how");
+  await page.goto("/?lang=en#how", { waitUntil: "networkidle" });
   await expect(facts).toHaveText(Array(8).fill(/[a-z]/));
   await expect(page.locator("footer")).toContainText("this package's own work");
-  await page.goto("/?lang=ja#how");
-  await page.reload();
+  await page.goto("/?lang=ja#how", { waitUntil: "networkidle" });
   await expect(facts).toHaveText(Array(8).fill(/[ぁ-ん]/));
   await page.locator('[data-family-tabs] [role="tab"][href="#forms"]').click();
   await expect(page.locator("#gallery svg").first()).toBeVisible();
