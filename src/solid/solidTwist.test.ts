@@ -60,7 +60,7 @@ describe("the cube with a turning bottom layer", () => {
   it("keeps the line to the opening, carries stones with the row and restarts in the first position", () => {
     const host = document.createElement("div");
     document.body.append(host);
-    const s = mountSolidSession(host, { recipe, stones: true }, () => {})!;
+    const s = mountSolidSession(host, { recipe, stones: true }, () => undefined)!;
     try {
       const { twist, api } = s;
       const { upper, positions, quarter } = twist!;
