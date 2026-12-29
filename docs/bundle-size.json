@@ -3,71 +3,71 @@
   "entries": {
     ".": {
       "minified": 32861,
-      "gzip": 12673
+      "gzip": 12596
     },
     "./draw": {
       "minified": 33744,
-      "gzip": 10306
+      "gzip": 10201
     },
     "./play": {
       "minified": 164003,
-      "gzip": 52507
+      "gzip": 52603
     },
     "./element": {
       "minified": 174947,
-      "gzip": 55612
+      "gzip": 55704
     },
     "./element/define": {
       "minified": 174952,
-      "gzip": 55610
+      "gzip": 55704
     },
     "./levels": {
       "minified": 67869,
-      "gzip": 20573
+      "gzip": 20821
     },
     "./catalogue": {
       "minified": 451071,
-      "gzip": 118893
+      "gzip": 121343
     },
     "./levels/tall": {
       "minified": 88487,
-      "gzip": 21771
+      "gzip": 22115
     },
     "./levels/colossal": {
       "minified": 17253,
-      "gzip": 5605
+      "gzip": 5735
     },
     "./levels/legacy": {
       "minified": 117112,
-      "gzip": 34385
+      "gzip": 34829
     },
     "./3d": {
       "minified": 64000,
-      "gzip": 22193
+      "gzip": 21979
     },
     "./3d/play": {
       "minified": 101626,
-      "gzip": 34090
+      "gzip": 33838
     },
     "./3d/levels": {
       "minified": 76250,
-      "gzip": 20724
+      "gzip": 21209
     },
     "./3d/levels/dice": {
       "minified": 115249,
-      "gzip": 28580
+      "gzip": 29286
     },
     "./3d/levels/shapes": {
       "minified": 82812,
-      "gzip": 23849
+      "gzip": 24926
     },
     "./3d/levels/recipes": {
       "minified": 50289,
-      "gzip": 31454
+      "gzip": 32083
     },
     "./3d/levels/all": {
       "minified": 268730,
-      "gzip": 70130
+      "gzip": 71912
     }
   }
 }
