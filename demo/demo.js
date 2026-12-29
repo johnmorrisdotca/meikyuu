@@ -25,7 +25,8 @@ import {
   SOLID_SHAPES,
   SOLID_SIZE_NAMES,
 } from "./dist/solid-entry.js";
-import { mountSolid } from "./dist/solid-play-entry.js";
+import { mountSolidSession } from "./dist/solid/solidMount.js";
+import { canTwist, turnLayer } from "./dist/solid/solidTwist.js";
 
 /** The file a solid's levels are in: a page loads the one of the solid it shows, and no other. */
 const SOLID_FILES = {
@@ -131,6 +132,13 @@ const WORDS = {
     solidSizes: { small: "Small", medium: "Medium", large: "Large", huge: "Huge", colossal: "Colossal" },
     solidDice: "Dice",
     solidShapes: "Shapes",
+    twistMode: "Twist the cube",
+    twistLeft: "Turn bottom row left",
+    twistRight: "Turn bottom row right",
+    twistHow: "Turn the bottom row to line up the two marks. Then draw through the opening.",
+    twistJoined: "The passages meet. Draw through the opening to the goal.",
+    twistLocked: "To turn again, draw back above the join.",
+    twistInfo: (name, size, place, cells) => `${name} · ${size} · puzzle ${place} of ${MEIKYUU_SOLID_PER_LIST} · ${cells} cells`,
     solidInfo: (name, size, place, cells, score) =>
       `${name} · ${size} · level ${place} of ${MEIKYUU_SOLID_PER_LIST} · ${cells} cells · difficulty ${score} of 100`,
     tagTitle: "As a tag",
@@ -222,6 +230,13 @@ const WORDS = {
     solidSizes: { small: "小", medium: "中", large: "大", huge: "特大", colossal: "巨大" },
     solidDice: "サイコロ",
     solidShapes: "形",
+    twistMode: "立方体の下の段を回す",
+    twistLeft: "下の段を左へ",
+    twistRight: "下の段を右へ",
+    twistHow: "下の段を回して、2つの印を合わせます。つながった道を通って線を引きます。",
+    twistJoined: "道がつながりました。ここを通ってゴールまで線を引きます。",
+    twistLocked: "もう一度回すには、線を上の段まで戻します。",
+    twistInfo: (name, size, place, cells) => `${name}・${size}・問題${place}／${MEIKYUU_SOLID_PER_LIST}・${cells}マス`,
     solidInfo: (name, size, place, cells, score) =>
       `${name}・${size}・レベル${place}／${MEIKYUU_SOLID_PER_LIST}・${cells}マス・難しさ${score}／100`,
     tagTitle: "タグとして",
@@ -313,7 +328,11 @@ const solid = {
   size: pick(params.get("solidsize"), [...SOLID_SIZE_NAMES], kept.solid?.size, "small"),
   level: Number(params.get("solidlevel") ?? kept.solid?.level ?? 1),
 };
-let solidMount = null;
+let solidSession = null;
+const twistMode = document.getElementById("twist-mode");
+const twistLeft = document.getElementById("twist-left");
+const twistRight = document.getElementById("twist-right");
+const twistStatus = document.getElementById("twist-status");
 
 const language = familyLanguage({
   id: "meikyuu",
@@ -597,8 +616,13 @@ function renderSolids() {
   document.getElementById("solid-previous").disabled = solid.level <= 1;
   document.getElementById("solid-next").disabled = solid.level >= MEIKYUU_SOLID_PER_LIST;
   const level = solidLevelOf(solid.kind, solid.size, solid.level);
+  const twist = solidSession?.twist;
+  document.getElementById("cube-mode").hidden = solid.kind !== "cube";
+  twistMode.setAttribute("aria-pressed", String(Boolean(twist)));
+  twistLeft.hidden = twistRight.hidden = twistStatus.hidden = !twist;
+  if (twist) showTwist(twist, solidSession.game);
   document.getElementById("solid-info").textContent = say(
-    "solidInfo",
+    twist ? "twistInfo" : "solidInfo",
     pkg(`solid_${solid.kind}`),
     say("solidSizes")[solid.size],
     solid.level,
@@ -607,12 +631,22 @@ function renderSolids() {
   );
 }
 
-function putSolid() {
+function showTwist(twist, game) {
+  twistLeft.disabled = twistRight.disabled = !canTwist(twist, game);
+  const joined = game.maze.links[twist.upper].includes(twist.lower[twist.at]);
+  const locked = twistLeft.disabled && !game.drawing;
+  const message = game.solved ? "" : locked ? say("twistLocked") : say(joined ? "twistJoined" : "twistHow");
+  if (twistStatus.textContent !== message) twistStatus.textContent = message;
+}
+
+function putSolid(twisting = Boolean(solidSession?.twist) && solid.kind === "cube") {
   const level = solidLevelOf(solid.kind, solid.size, solid.level);
   const host = document.getElementById("solid-board");
-  if (solidMount === null)
-    solidMount = mountSolid(host, { recipe: level.code, ...look, ...play, stones: stonesOption() });
-  else solidMount.load(level.code);
+  if (solidSession === null || twisting !== Boolean(solidSession.twist)) {
+    solidSession?.api.destroy();
+    const options = { recipe: level.code, ...look, ...play, stones: stonesOption() };
+    solidSession = mountSolidSession(host, options, twisting ? showTwist : undefined);
+  } else solidSession.api.load(level.code);
   host.dataset.level = String(solid.level);
   host.dataset.ready = "true";
 }
@@ -637,21 +671,21 @@ function change(next) {
   Object.assign(look, next);
   keep();
   mount?.set(look);
-  solidMount?.set(look);
+  solidSession?.api.set(look);
   render();
 }
 function changePlay(next) {
   Object.assign(play, next);
   keep();
   mount?.set(play);
-  solidMount?.set({ tap: play.tap, hints: play.hints, sound: play.sound });
+  solidSession?.api.set({ tap: play.tap, hints: play.hints, sound: play.sound });
   render();
 }
 function changeStones(next) {
   Object.assign(stoneChoice, next);
   keep();
   mount?.set({ stones: stonesOption() });
-  solidMount?.set({ stones: stonesOption() });
+  solidSession?.api.set({ stones: stonesOption() });
   render();
 }
 function refilter(next) {
@@ -771,6 +805,12 @@ document.getElementById("level-input").addEventListener("change", (event) => {
   choose(kind, asked);
 });
 
+twistMode.addEventListener("click", () => {
+  putSolid(!solidSession.twist);
+  renderSolids();
+});
+twistLeft.addEventListener("click", () => turnLayer(solidSession, -1));
+twistRight.addEventListener("click", () => turnLayer(solidSession, 1));
 document.getElementById("solid-previous").addEventListener("click", () => chooseSolid({ level: solid.level - 1 }));
 document.getElementById("solid-next").addEventListener("click", () => chooseSolid({ level: solid.level + 1 }));
 document.getElementById("solid-level-input").addEventListener("change", (event) => {

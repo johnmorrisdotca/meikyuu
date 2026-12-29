@@ -72,8 +72,14 @@ export function solidHandle(s: SolidSession): SolidMount {
     restart: () => {
       s.hinted = null;
       s.setMessage(null);
+      const turned = s.twist?.at;
+      if (s.twist && turned) {
+        s.twist.at = 0;
+        s.maze = s.twist.positions[0]!;
+        s.game = { ...s.game, maze: s.maze };
+      }
       const next = restartMaze(s.game);
-      if (next === s.game) return;
+      if (next === s.game && !turned) return;
       const before = s.game;
       s.game = next;
       s.solveTold = false;
@@ -82,10 +88,12 @@ export function solidHandle(s: SolidSession): SolidMount {
       s.stonesMoved(before);
     },
     hint: () => {
-      s.hinted = hintMaze(s.game, Math.max(6, Math.round(Math.sqrt(s.maze.grid.cells) / 2)));
-      s.setMessage(s.game.path.length === 0 ? "hintStart" : s.hinted.back > 0 ? "hintBack" : "hintAhead", {
-        n: s.hinted.back,
-      });
+      const { twist } = s;
+      const apart = twist && !s.maze.links[twist.upper]!.includes(twist.lower[twist.at]!);
+      const game = apart ? { ...s.game, maze: { ...s.maze, goal: twist.upper } } : s.game;
+      s.hinted = hintMaze(game, Math.max(6, Math.round(Math.sqrt(s.maze.grid.cells) / 2)));
+      const message = s.game.path.length === 0 ? "hintStart" : s.hinted.back > 0 ? "hintBack" : "hintAhead";
+      s.setMessage(apart && headOf(game) === twist.upper ? null : message, { n: s.hinted.back });
       s.refresh();
     },
     turn: (by) => {

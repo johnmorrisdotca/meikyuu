@@ -85,6 +85,7 @@ src/
 │   ├── solidStyle.ts   the style of a playable solid, beside the board's
 │   ├── solidMount.ts   mountSolid: draws a solid into an element and plays it
 │   ├── solidPlay.ts    the words, the drawing and the pointer moves of that solid
+│   ├── solidTwist.ts   the four positions of the cube's bottom layer in the demo
 │   ├── solidHandle.ts  the handle a page keeps: load, turn, undo and the stones
 │   └── solidSession.ts the state those three close over
 └── levels/

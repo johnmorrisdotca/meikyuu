@@ -26,4 +26,4 @@ What is **not**, and could come next:
 - The arrow and mixed lists are smaller than the maze list (300 and 100 levels, against 1,024), and the arrows' top levels are about as hard as each other.
 - A mixed puzzle has one unlock button that frees every locked arrow; a puzzle with several buttons for several groups of locks is not made.
 - No sound recordings: the sounds are tones made in the browser.
-- Mazes with loops (braids) and weaves are not made, and neither is a maze whose layers turn like a Rubik's cube: the solids' mazes are over a surface that stays as it is.
+- Mazes with loops (braids) and weaves are not made. The cube demo also has a puzzle with a turning bottom layer.

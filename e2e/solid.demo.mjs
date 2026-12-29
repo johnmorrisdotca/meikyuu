@@ -188,6 +188,38 @@ async function followWay(page, finger, way, { stopAt = way.length, leastFacing =
 }
 
 test.describe("the solids", () => {
+  test("a cube needs a layer turn before the line can reach the goal", async ({ page, browserName }, info) => {
+    const errors = await openSolid(page);
+    const mode = page.locator("#twist-mode");
+    const right = page.locator("#twist-right");
+    const left = page.locator("#twist-left");
+    const status = page.locator("#twist-status");
+    const normal = await call(page, "return s.maze().links;");
+    await mode.click();
+    await expect(mode).toHaveAttribute("aria-pressed", "true");
+    await expect(status).toContainText("line up");
+    const first = await call(page, "return s.maze().links;");
+    await right.click();
+    await left.click();
+    expect(await call(page, "return s.maze().links;")).toEqual(first);
+    for (let i = 0; i < 3 && !(await status.textContent()).includes("passages meet"); i += 1) await right.click();
+    await expect(status).toContainText("passages meet");
+    const way = solidSolutionOf(await call(page, "return s.maze();"));
+    await boxOf(page).scrollIntoViewIfNeeded();
+    await followWay(page, await input(page, browserName, info.project), way);
+    await expect(hostOf(page)).toHaveAttribute("data-solved", "true");
+    await expect(right).toBeDisabled();
+    await page.locator(`${at("solid-board")} [data-action="restart"]`).click();
+    await expect(right).toBeEnabled();
+    expect(await call(page, "return s.maze().links;")).toEqual(first);
+    await mode.click();
+    await expect(right).toBeHidden();
+    expect(await call(page, "return s.maze().links;")).toEqual(normal);
+    await page.locator(`${at("solid-kinds")} button[data-value="sphere"]`).click();
+    await expect(mode).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+
   test("each solid opens at its size, painted, and says what it is", async ({ page }) => {
     const errors = await openSolid(page);
     for (const kind of SOLID_KINDS) {

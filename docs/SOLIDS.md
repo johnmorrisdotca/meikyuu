@@ -109,9 +109,14 @@ Cells a size can be painted for, measured on a phone-sized Chromium (390 by 844,
 
 A cell is a finger wide (about 24 pixels) at a zoom of four on a colossal solid, which is the zoom the board is played at, and there it paints in 3 to 30 ms at four times slower than a laptop and in software; the whole solid, which a player sees only to find a way, takes 34 to 83. That is what decided Colossal: it plays smoothly zoomed in on a 390-pixel phone, and the whole solid in the picture, which is for finding a way and not for drawing, is the slow frame.
 
+## Turning the bottom layer
+
+The cube demo uses the chosen level's seed, size and algorithm for a second puzzle. The bottom face and the last row of each side move together. A quarter turn carries their passages, stones and goal to new cells. Dragging the whole cube only changes the view.
+
+The maze is carved with just one possible crossing between the two parts. A tree that reaches every cell must use that crossing. Turning the bottom layer away leaves a tree on each side, with the start above and the goal below. The two marks meet in exactly one of the four positions. The puzzle starts in one of the other three.
+
 ## What was not done
 
-- **Layer turns, as a Rubik's cube turns.** The player turns the whole solid to see and follow the maze across its surface. A maze whose layers turn is a separate ticket.
 - **A sixth size.** About four and a half thousand cells is the most that is offered: a cell is a finger wide only at a zoom of four, and the whole solid is not seen at once.
 - **A d14, a d2, a d100.** A d14 is a heptagonal trapezohedron, made the way the d10 is; a d2 is a coin, a flat cylinder, and a d100 is a d10. None is a solid here that a person would meet as one more die on the table; they can be added as the others were.
 - **Keys and doors.** A maze over a solid has none: a surface has no outer wall, and the start and the goal are the whole of the puzzle.

@@ -1,4 +1,5 @@
 import type { SolidMaze } from "./solidMaze.ts";
+import type { Twist } from "./solidTwist.ts";
 import type { SolidFrame } from "./solidView.ts";
 import { cross, dot, sub, scale as times, unit, type Vec3 } from "./vec.ts";
 
@@ -28,6 +29,7 @@ export type SolidColours = {
 
 /** What is on the solid besides the solid. */
 export type SolidPaintState = {
+  readonly twist?: Twist;
   readonly path: readonly number[];
   readonly stones: readonly number[];
   readonly hint: { readonly back: number; readonly cells: readonly number[] } | null;
