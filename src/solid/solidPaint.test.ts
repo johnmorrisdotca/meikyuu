@@ -3,7 +3,8 @@ import { drawSolid } from "./solidDraw.ts";
 import { SOLID_KINDS, type SolidKind } from "./solidGrid.ts";
 import { buildSolidMaze, solidSolutionOf } from "./solidMaze.ts";
 import { type PaintContext, paintSolid, type SolidColours, shadeAt, shadeOf } from "./solidPaint.ts";
-import { createFrame, openingTurn, projectFrame, stepTurn } from "./solidView.ts";
+import { twistOf } from "./solidTwist.ts";
+import { createFrame, faceCellTurn, openingTurn, projectFrame, stepTurn } from "./solidView.ts";
 
 const COLOURS: SolidColours = {
   paper: [251, 248, 241],
@@ -107,6 +108,38 @@ describe("painting a solid", () => {
     expect(shadeAt(0)).toBe(0);
     expect(shadeAt(-0.4)).toBe(0);
     expect(shadeAt(0.5)).toBeGreaterThan(shadeAt(0.2));
+  });
+
+  it("draws one mark on each side of the joined opening", () => {
+    const twist = twistOf({ kind: "cube", n: 4, algorithm: "prim", seed: 2 });
+    const { upper, lower, positions } = twist;
+    twist.at = positions.findIndex((maze, at) => maze.links[upper]!.includes(lower[at]!));
+    const maze = positions[twist.at]!;
+    const { grid } = maze;
+    const frame = createFrame(grid);
+    projectFrame(frame, grid, faceCellTurn(grid, [0, 0, 0, 1], upper), 1, 300, 300);
+    const { ctx } = recorder();
+    let segments = 0;
+    const marks: number[] = [];
+    ctx.beginPath = () => {
+      segments = 0;
+    };
+    ctx.lineTo = () => {
+      segments += 1;
+    };
+    ctx.stroke = () => {
+      if (ctx.strokeStyle === COLOURS.hint) marks.push(segments);
+    };
+    paintSolid(ctx, maze, frame, COLOURS, {
+      twist,
+      path: [],
+      stones: [],
+      hint: null,
+      won: false,
+      wall: 0.12,
+      line: 0.34,
+    });
+    expect(marks).toEqual([2]);
   });
 
   it("paints a solved line in the colour of a win", () => {

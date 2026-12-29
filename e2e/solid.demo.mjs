@@ -215,8 +215,23 @@ test.describe("the solids", () => {
     await mode.click();
     await expect(right).toBeHidden();
     expect(await call(page, "return s.maze().links;")).toEqual(normal);
+    await mode.click();
+    await expect(mode).toHaveAttribute("aria-pressed", "true");
     await page.locator(`${at("solid-kinds")} button[data-value="sphere"]`).click();
+    await expect(hostOf(page)).toHaveAttribute("data-solid", "sphere");
     await expect(mode).toBeHidden();
+    await page.locator(`${at("solid-kinds")} button[data-value="cube"]`).click();
+    await expect(hostOf(page)).toHaveAttribute("data-solid", "cube");
+    await expect(mode).toHaveAttribute("aria-pressed", "false");
+    await expect(right).toBeHidden();
+    expect(await call(page, "return s.maze().links;")).toEqual(normal);
+    const heart = page.locator(`${at("solid-kinds")} button[data-value="heart"]`);
+    const hidden = await heart.evaluate((button) => {
+      button.click();
+      return document.getElementById("cube-mode").hidden;
+    });
+    expect(hidden).toBe(true);
+    await expect(hostOf(page)).toHaveAttribute("data-solid", "heart");
     expect(errors).toEqual([]);
   });
 

@@ -86,6 +86,14 @@ describe("the cube with a turning bottom layer", () => {
       api.undo();
       expect(api.stones()).toEqual([]);
       turnLayer(s, -1);
+      expect(api.stone(foot)).toBe("ok");
+      expect(api.stone(foot)).toBe("ok");
+      turnLayer(s, 1);
+      api.undo();
+      expect(api.stones()).toEqual([quarter[foot]]);
+      api.undo();
+      expect(api.stones()).toEqual([]);
+      turnLayer(s, -1);
       s.game = liftMaze(dragMaze(pressMaze(s.game, upper), foot));
       expect(canTwist(twist!, s.game)).toBe(false);
       turnLayer(s, 1);
@@ -98,6 +106,8 @@ describe("the cube with a turning bottom layer", () => {
       turnLayer(s, 1);
       api.undo();
       expect(s.game.path).toEqual(path);
+      api.undo();
+      expect(s.game.path).toEqual([]);
       api.restart();
       expect(s.maze).toBe(first);
       expect(s.game.path).toEqual([]);

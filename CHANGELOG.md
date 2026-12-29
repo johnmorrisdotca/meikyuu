@@ -10,6 +10,10 @@ All notable changes to this project are written here. The format follows
 
 - In the cube demo, turn the bottom layer to line up two passage marks, then draw through the opening to the goal. / 立方体のデモで、下の段を回して道の印を2つ合わせ、開いた道を通ってゴールまで線を引けるようになりました。
 
+### Fixed
+
+- The cube controls now hide as soon as you choose another solid. / ほかの立体を選ぶと、立方体のボタンがすぐに消えるようになりました。
+
 ## [3.5.1] - 2026-12-28
 
 ### Changed

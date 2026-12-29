@@ -138,7 +138,8 @@ const WORDS = {
     twistHow: "Turn the bottom row to line up the two marks. Then draw through the opening.",
     twistJoined: "The passages meet. Draw through the opening to the goal.",
     twistLocked: "To turn again, draw back above the join.",
-    twistInfo: (name, size, place, cells) => `${name} · ${size} · puzzle ${place} of ${MEIKYUU_SOLID_PER_LIST} · ${cells} cells`,
+    twistInfo: (name, size, place, cells) =>
+      `${name} · ${size} · puzzle ${place} of ${MEIKYUU_SOLID_PER_LIST} · ${cells} cells`,
     solidInfo: (name, size, place, cells, score) =>
       `${name} · ${size} · level ${place} of ${MEIKYUU_SOLID_PER_LIST} · ${cells} cells · difficulty ${score} of 100`,
     tagTitle: "As a tag",
@@ -329,6 +330,7 @@ const solid = {
   level: Number(params.get("solidlevel") ?? kept.solid?.level ?? 1),
 };
 let solidSession = null;
+const cubeMode = document.getElementById("cube-mode");
 const twistMode = document.getElementById("twist-mode");
 const twistLeft = document.getElementById("twist-left");
 const twistRight = document.getElementById("twist-right");
@@ -561,6 +563,7 @@ function render() {
 
 /** The solid section's choosers, and the solid. */
 function renderSolids() {
+  if (!solidModules.has(solidFileOf(solid.kind))) return;
   solid.level = Math.min(Math.max(1, Number.isInteger(solid.level) ? solid.level : 1), MEIKYUU_SOLID_PER_LIST);
   // Two rows, the dice by their sides and the shapes, each its own group of buttons under the one `solid-kinds`.
   const kinds = document.getElementById("solid-kinds");
@@ -617,9 +620,11 @@ function renderSolids() {
   document.getElementById("solid-next").disabled = solid.level >= MEIKYUU_SOLID_PER_LIST;
   const level = solidLevelOf(solid.kind, solid.size, solid.level);
   const twist = solidSession?.twist;
-  document.getElementById("cube-mode").hidden = solid.kind !== "cube";
+  cubeMode.hidden = solid.kind !== "cube";
   twistMode.setAttribute("aria-pressed", String(Boolean(twist)));
-  twistLeft.hidden = twistRight.hidden = twistStatus.hidden = !twist;
+  twistLeft.hidden = !twist;
+  twistRight.hidden = !twist;
+  twistStatus.hidden = !twist;
   if (twist) showTwist(twist, solidSession.game);
   document.getElementById("solid-info").textContent = say(
     twist ? "twistInfo" : "solidInfo",
@@ -632,9 +637,11 @@ function renderSolids() {
 }
 
 function showTwist(twist, game) {
-  twistLeft.disabled = twistRight.disabled = !canTwist(twist, game);
+  const disabled = !canTwist(twist, game);
+  twistLeft.disabled = disabled;
+  twistRight.disabled = disabled;
   const joined = game.maze.links[twist.upper].includes(twist.lower[twist.at]);
-  const locked = twistLeft.disabled && !game.drawing;
+  const locked = disabled && !game.drawing;
   const message = game.solved ? "" : locked ? say("twistLocked") : say(joined ? "twistJoined" : "twistHow");
   if (twistStatus.textContent !== message) twistStatus.textContent = message;
 }
@@ -653,8 +660,14 @@ function putSolid(twisting = Boolean(solidSession?.twist) && solid.kind === "cub
 
 async function chooseSolid(next) {
   Object.assign(solid, next);
+  const kind = solid.kind;
+  if (kind !== "cube") {
+    cubeMode.hidden = true;
+    twistStatus.hidden = true;
+  }
   keep();
-  await loadSolidLevels(solid.kind);
+  await loadSolidLevels(kind);
+  if (kind !== solid.kind) return;
   putSolid();
   renderSolids();
 }
