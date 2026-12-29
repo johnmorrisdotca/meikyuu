@@ -7,6 +7,7 @@ import type { MeikyuuLanguage } from "../strings.ts";
 import type { SolidMaze, SolidRecipe } from "./solidMaze.ts";
 import type { SolidCellPlace, SolidEventDetail, SolidMount, SolidMountOptions } from "./solidMount.ts";
 import type { SolidColours } from "./solidPaintParts.ts";
+import type { Twist } from "./solidTwist.ts";
 import type { SolidFrame } from "./solidView.ts";
 import type { Quat } from "./vec.ts";
 
@@ -81,6 +82,8 @@ export interface SolidSession {
   inButton: HTMLButtonElement;
   fitButton: HTMLButtonElement;
   recipe: SolidRecipe;
+  twist?: Twist;
+  onTwist?: (twist: Twist, game: MazeGame<SolidMaze>) => void;
   maze: SolidMaze;
   game: MazeGame<SolidMaze>;
   frame: SolidFrame;

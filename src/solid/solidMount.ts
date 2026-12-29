@@ -269,9 +269,18 @@ export function recipeOf(recipe: string | SolidRecipe): SolidRecipe | null {
  * ```
  */
 export function mountSolid(host: HTMLElement, options: SolidMountOptions): SolidMount | null {
+  return mountSolidSession(host, options)?.api ?? null;
+}
+
+export function mountSolidSession(
+  host: HTMLElement,
+  options: SolidMountOptions,
+  onTwist?: SolidSession["onTwist"],
+): SolidSession | null {
   const s = {} as SolidSession;
   s.host = host;
   s.options = options;
+  s.onTwist = onTwist;
   const first = recipeOf(s.options.recipe);
   if (first === null) return null;
   s.document = s.host.ownerDocument;
@@ -416,6 +425,7 @@ export function mountSolid(host: HTMLElement, options: SolidMountOptions): Solid
       path: s.game.path,
       stones: s.game.stones,
       hint: s.hinted,
+      twist: s.twist,
       won: s.game.solved,
       wall: s.look.wall ?? 0.12,
       line: s.look.line ?? 0.34,
@@ -571,5 +581,5 @@ export function mountSolid(host: HTMLElement, options: SolidMountOptions): Solid
 
   (s.host as unknown as { meikyuuSolid?: SolidMount }).meikyuuSolid = api;
   s.begin(first);
-  return s.api;
+  return s;
 }

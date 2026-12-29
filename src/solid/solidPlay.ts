@@ -4,6 +4,7 @@ import { applyLook, readColours } from "./solidColours.ts";
 import { buildSolidMaze, type SolidMaze, type SolidRecipe } from "./solidMaze.ts";
 import { HOLD_TIME, REACH, TAP_SLOP, TAP_TIME, WHEEL_GESTURE_MS } from "./solidMount.ts";
 import type { SolidGesture, SolidSession } from "./solidSession.ts";
+import { twistOf } from "./solidTwist.ts";
 import {
   cellsAlongDrag,
   createFrame,
@@ -68,7 +69,9 @@ export function bindSolidPlay(s: SolidSession): void {
     s.inButton.disabled = s.zoom >= SOLID_ZOOM_MOST - 1e-6;
     s.fitButton.disabled = Math.abs(s.zoom - 1) < 1e-6;
     s.undoButton.disabled = s.game.undo.length === 0;
-    s.restartButton.disabled = s.game.path.length === 0 && s.game.strokes === 0 && s.game.stones.length === 0;
+    s.restartButton.disabled =
+      !s.twist?.at && s.game.path.length === 0 && s.game.strokes === 0 && s.game.stones.length === 0;
+    if (s.twist) s.onTwist?.(s.twist, s.game);
     s.hintButton.disabled = solved;
     if (!s.withControls) return;
     const joiner = s.language === "ja" ? "" : " ";
@@ -164,7 +167,8 @@ export function bindSolidPlay(s: SolidSession): void {
 
   function begin(next: SolidRecipe): void {
     s.recipe = next;
-    s.maze = buildSolidMaze(next);
+    s.twist = s.onTwist && next.kind === "cube" && next.n > 1 ? twistOf(next) : undefined;
+    s.maze = s.twist?.positions[0] ?? buildSolidMaze(next);
     s.game = newMazeGame(s.maze, stoneRulesOf(s.stoneOption, s.maze.grid.cells));
     s.frame = createFrame(s.maze.grid);
     s.turned = openingTurn(s.maze.grid, s.maze.start);

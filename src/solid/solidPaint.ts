@@ -142,6 +142,24 @@ export function paintSolid(
   }
   ctx.lineWidth = wallWidth * 1.5;
   ctx.stroke();
+  if (state.twist) {
+    const { upper, lower, at, quarter } = state.twist;
+    ctx.beginPath();
+    for (const { left, right, a, b } of edges) {
+      if (frame.visible[left] !== 1 || frame.visible[right] !== 1) continue;
+      if ((quarter[left] === left) === (quarter[right] === right)) continue;
+      for (const cell of [left, right]) {
+        if (cell !== upper && cell !== lower[at]) continue;
+        const x = (frame.sx[a]! + frame.sx[b]!) / 2;
+        const y = (frame.sy[a]! + frame.sy[b]!) / 2;
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + (frame.cx[cell]! - x) * 0.65, y + (frame.cy[cell]! - y) * 0.65);
+      }
+    }
+    ctx.strokeStyle = colours.hint;
+    ctx.lineWidth = wallWidth * 2;
+    ctx.stroke();
+  }
   const m = quatMatrix(frame.q);
   // The hint, under the line.
   ctx.lineCap = "round";

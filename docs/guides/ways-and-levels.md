@@ -52,6 +52,8 @@ The options, the numbers and every example are in [docs/MORE-MAZES.md](../MORE-M
 
 A perfect maze over the whole surface of 18 solids (`/3d`, `/3d/play`, `/3d/levels`): the dice (d3, d4, d6, d8, d10, two d12, d16, d20, d24, d30) and the shapes (a globe, a box, a cross of cubes, a ring, a torus, a star and a heart), 5,760 levels, drawn on a canvas, turned by dragging away from the line, with the solid turning by itself to keep the end of the line in view.
 
+In the demo, choose a cube and press **Twist the cube**. Turn the bottom row left or right until the two marks meet. Draw from the green start through the opening to the goal. To turn again after crossing, draw back above the join. Restart takes the layer back to its first position.
+
 The options, the numbers and every example are in [docs/SOLID-MAZES.md](../SOLID-MAZES.md#mazes-over-a-solid).
 
 ## Tall mazes, turning and touch
