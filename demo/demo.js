@@ -15,6 +15,8 @@ import { levelsOf, MEIKYUU_KINDS, MEIKYUU_LEVELS_PER_SIZE, MEIKYUU_SIZES } from 
 import { MEIKYUU_COLOSSAL_LEVELS, MEIKYUU_COLOSSAL_TALL_LEVELS } from "./dist/levels-colossal.js";
 import { MEIKYUU_TALL_LEVELS, MEIKYUU_TALL_SIZES, TALL_SHAPES } from "./dist/levels-tall.js";
 import { mountMeikyuu } from "./dist/play-entry.js";
+import { mountSolidSession } from "./dist/solid/solidMount.js";
+import { canTwist, turnLayer } from "./dist/solid/solidTwist.js";
 import {
   MEIKYUU_SOLID_PER_LIST,
   SOLID_DICE,
@@ -25,8 +27,6 @@ import {
   SOLID_SHAPES,
   SOLID_SIZE_NAMES,
 } from "./dist/solid-entry.js";
-import { mountSolidSession } from "./dist/solid/solidMount.js";
-import { canTwist, turnLayer } from "./dist/solid/solidTwist.js";
 
 /** The file a solid's levels are in: a page loads the one of the solid it shows, and no other. */
 const SOLID_FILES = {
